@@ -1,0 +1,43 @@
+# Installation & Setup
+
+HydraDragonAntivirus is a complex, multi-component security platform. It requires careful setup and is currently intended for researchers and advanced users.
+
+## Prerequisites
+- **Operating System**: Windows 11 (Windows 10 is no longer officially supported).
+- **RAM**: Minimum 8 GB (3 GB for ClamAV, 5 GB for other engines).
+- **Storage**: Sufficient disk space is needed as the platform logs extensive data and handles large signature databases.
+- **Development Tools**: 
+    - Python 3.x
+    - Rust & Cargo (for compiling the firewall and EDR components)
+    - Visual Studio Build Tools
+    - Windows Driver Kit (WDK) for driver components
+    - JDK 21+ for Ghidra
+
+## Installation Steps
+1. **Clone the Repository**: 
+    ```bash
+    git clone https://github.com/HydraDragonAntivirus/HydraDragonAntivirus.git
+    cd HydraDragonAntivirus
+    ```
+2. **Setup Driver Components**: 
+    - Build the `Sanctum` driver using `cargo make`.
+    - Install `MBRFilter` by right-clicking the `.inf` file and selecting 'install'.
+    - Disable Secure Boot if driver installation fails.
+3. **Configure Firewall**: 
+    - Ensure `WinDivert` driver is present.
+    - Set `late_blocking_mode` to `true` in `settings.json`.
+4. **Initialize ClamAV**: 
+    - Ensure the ClamAV database is correctly installed and updated.
+5. **Run the Antivirus**: 
+    - Execute the main entry point (e.g., `hydradragon/engine.py` or the provided launcher).
+    - Wait for the interface to load fully (this may take several minutes).
+
+## Usage Recommendations
+- **Virtual Machines**: It is strongly recommended to use a clean Windows 11 VM with snapshots.
+- **VM Configuration**: Avoid suspicious VM names (e.g., "John Doe") as some malware may use anti-VM techniques.
+- **Windows Firewall**: It is recommended to close the Windows Firewall on the VM to prevent interference with testing.
+- **Ransomware Protection**: Create dummy files on your system to help detect ransomware activities.
+
+## Quarantine Directory
+The default quarantine directory is located at:
+`C:\ProgramData\HydraDragonAntivirus\Quarantine`
