@@ -4,7 +4,7 @@ HydraDragon is an evolving project with several planned improvements.
 
 ## Stability & Performance
 - **Driver Refinement**: Moving more analysis logic into the kernel for better performance and tamper resistance.
-- **UI Rewrite**: Migrating the remaining Python GUIs to Tauri/Rust for a more modern and responsive feel.
+- **Beter UI**: Improving Tauri/Rust for a more modern and responsive feel.
 
 ## Detection Improvements
 - **Cloud Integration (Optional)**: Enabling optional cloud-based lookups for users who want maximum detection rates.
