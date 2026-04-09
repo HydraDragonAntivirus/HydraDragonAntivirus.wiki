@@ -1,6 +1,6 @@
 # System Architecture
 
-HydraDragonAntivirus is designed as a multi-layered security platform, integrating various open-source and custom-built components into a unified framework for malware detection and system protection.
+HydraDragonAntivirus is designed as a multi-layered security antivirus, integrating various open-source and custom-built components into a unified framework for malware detection and system protection.
 
 ## Core Hub: `antivirus.py`
 The `hydradragon/antivirus_scripts/antivirus.py` script acts as the central integration point. It orchestrates the following:

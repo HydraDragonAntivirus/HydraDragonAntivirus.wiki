@@ -1,11 +1,11 @@
 # Installation & Setup
 
-HydraDragonAntivirus is a complex, multi-component security platform. It requires careful setup and is currently intended for researchers and advanced users.
+HydraDragonAntivirus is a complex, multi-component security antivirus. It requires careful setup and is currently intended for researchers and advanced users.
 
 ## Prerequisites
 - **Operating System**: Windows 11 (Windows 10 is no longer officially supported).
 - **RAM**: Minimum 8 GB (3 GB for ClamAV, 5 GB for other engines).
-- **Storage**: Sufficient disk space is needed as the platform logs extensive data and handles large signature databases.
+- **Storage**: Sufficient disk space is needed as the antivirus logs extensive data and handles large signature databases.
 - **Development Tools**: 
     - Python 3.x
     - Rust & Cargo (for compiling the firewall and EDR components)

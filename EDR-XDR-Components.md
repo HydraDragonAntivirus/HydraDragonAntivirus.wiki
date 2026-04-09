@@ -17,7 +17,7 @@ A flexible EDR framework designed for novelty detection and behavioral learning.
 - **Cross-Platform**: Designed for both Windows and Linux/IoT servers.
 
 ## 3. OpenEDR
-An open-source EDR platform developed by Comodo (Xcitium).
+An open-source EDR antivirus developed by Comodo (Xcitium).
 - **Process Hierarchy Tracking**: Provides granular visibility into process creation and activity.
 - **Base Event Analysis**: Collects details on file access, network activity, registry changes, and process events.
 - **Components**:

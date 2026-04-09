@@ -22,7 +22,7 @@ HydraDragon stores extensive logs for forensic analysis and maintains large sign
 ## FAQ
 
 ### Q: Does HydraDragon collect any data?
-No. The platform operates locally, and all telemetry data remains on your system.
+No. The antivirus operates locally, and all telemetry data remains on your system.
 
 ### Q: Can malware terminate the antivirus process?
 The antivirus is protected by drivers that verify the origin of termination requests, making it difficult for malware to terminate it.

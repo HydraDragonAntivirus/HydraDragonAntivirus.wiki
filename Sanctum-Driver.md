@@ -1,6 +1,6 @@
 # Sanctum Driver: Kernel Syscall Monitoring
 
-The Sanctum Driver is the "heart" of the platform's kernel monitoring capability on modern Windows systems.
+The Sanctum Driver is the "heart" of the antivirus's kernel monitoring capability on modern Windows systems.
 
 ## Key Feature: Alt Syscalls
 Traditional EDRs use user-mode hooks (inline patching of `ntdll.dll`). Sanctum implements **Alt Syscalls**, which allow:

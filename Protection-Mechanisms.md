@@ -19,7 +19,7 @@ The **MBRFilter** is a disk filter driver based on Microsoft's `diskperf` and `c
 - **Tamper Detection**: Monitors key system components like `ntdll.dll` for unauthorized changes.
 
 ## 4. Hypervisor-Based Protection
-The platform integrates **HyperDbg** for hypervisor-based protection and debugging.
+The antivirus integrates **HyperDbg** for hypervisor-based protection and debugging.
 - **Goal**: Provide a hardware-assisted monitoring layer for security analysis and defense.
 - **Status**: An experimental and advanced feature for kernel-level protection.
 

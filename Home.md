@@ -1,9 +1,9 @@
-# Hydra Dragon Automatic Malware/Executable Analysis Platform
+# Hydra Dragon Antivirus
 
 Welcome to the official wiki for **Hydra Dragon Antivirus**, a unified framework for executable analysis, detection, and real-time system protection.
 
 ## Overview
-HydraDragon is a comprehensive security suite designed for research, malware analysis experimentation, and deep system defense. It combines multiple detection engines, EDR/XDR components, and low-level protection mechanisms to provide a powerful local-only security platform.
+HydraDragon is a comprehensive security suite designed for research, malware analysis experimentation, and deep system defense. It combines multiple detection engines, EDR/XDR components, and low-level protection mechanisms to provide a powerful local-only antivirus.
 
 ## Wiki Navigation
 

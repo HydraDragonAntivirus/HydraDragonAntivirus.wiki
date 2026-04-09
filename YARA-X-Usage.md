@@ -1,6 +1,6 @@
 # YARA-X Implementation
 
-YARA-X is the "pattern matching" heart of the platform, used for both file and memory scanning.
+YARA-X is the "pattern matching" heart of the antivirus, used for both file and memory scanning.
 
 ## Performance
 By using YARA-X, HydraDragon achieves significantly faster scanning speeds compared to legacy YARA engines while maintaining full rule compatibility.
