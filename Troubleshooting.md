@@ -38,3 +38,11 @@ No. HydraDragon is currently in **active development** and is intended for resea
 
 ### Q: How can I contribute?
 Contributions are welcome. You can fork the repository, report issues, and provide feedback on undetected malware to help improve the detection engines.
+
+### Q: Why is this repository still mostly YARA?**
+
+- This is mainly because auto-generated YARA rules produced through machine learning have not been archived. As a result, the repository still contains a large number of manually created rules.
+
+- Additionally, the archived rules remain substantial in size because, for many years, malware analysts heavily relied on signature-based detection methods. While effective in certain scenarios, this approach is now considered less optimal compared to more modern techniques.
+
+- As you may notice, with the introduction of OpenEDR, the proportion of YARA has decreased significantly, and C++ has become the second most prominent language in the repository.
