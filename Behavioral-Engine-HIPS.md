@@ -13,3 +13,4 @@ The Host-based Intrusion Prevention System (HIPS) and Behavioral Engine provide 
 
 ## Response Coordination
 - **Kill-Chain Interruption**: Attempts to block the attack at the earliest possible stage (e.g., blocking the initial shellcode execution).
+- **Correlation Required**: Firewall "new connection" alerts should not automatically trigger quarantine by themselves; network telemetry still needs to be correlated with HIPS and other detection context.

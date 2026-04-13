@@ -18,6 +18,12 @@ Powered by **WinDivert**, the firewall provides kernel-mode packet filtering for
 - **Default-Deny Remote Policy**: Blocks all non-localhost traffic unless explicitly approved.
 - **Malware Beacons**: Identifies C2 (Command and Control) callbacks by scanning payloads.
 
+## Alert Handling Note
+- Do not quarantine every firewall "new connection" alert automatically.
+- A new connection alert is not the same thing as a full malware verdict.
+- Firewall and HIPS telemetry still need correlation, so some alerts are contextual or require manual review before quarantine.
+- Review the executable path, parent process, destination, and supporting telemetry first.
+
 ### Performance
 - **Zero-Copy Packet Handling**: Minimizes latency during inspection.
 - **Tauri GUI**: A modern interface for managing network policies and viewing logs.
