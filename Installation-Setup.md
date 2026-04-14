@@ -23,6 +23,8 @@ HydraDragonAntivirus is a complex, multi-component security antivirus. It requir
     - Build the `Sanctum` driver using `cargo make`.
     - Install `MBRFilter` by right-clicking the `.inf` file and selecting 'install'.
     - Disable Secure Boot if driver installation fails.
+    - If the installer disables Hyper-V, VBS, or HVCI, that step is only for Windows driver and testing compatibility in this repo.
+    - That installer compatibility step is separate from the wiki's HyperDbg or hypervisor-based protection documentation.
 3. **Configure Firewall**: 
     - Ensure `WinDivert` driver is present.
     - Set `late_blocking_mode` to `true` in `settings.json`.

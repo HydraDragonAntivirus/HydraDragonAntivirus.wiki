@@ -22,6 +22,7 @@ The **MBRFilter** is a disk filter driver based on Microsoft's `diskperf` and `c
 The antivirus integrates **HyperDbg** for hypervisor-based protection and debugging.
 - **Goal**: Provide a hardware-assisted monitoring layer for security analysis and defense.
 - **Status**: An experimental and advanced feature for kernel-level protection.
+- **Clarification**: This page describes a separate HyperDbg-based feature set, not the installer step that may disable Windows Hyper-V, VBS, or HVCI for compatibility.
 
 ## 5. File System Minifilter
 **Owlyshield** uses a file system minifilter driver to track all file-related activities in real-time.
