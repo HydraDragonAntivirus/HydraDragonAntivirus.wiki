@@ -11,6 +11,10 @@ Traditional EDRs use user-mode hooks (inline patching of `ntdll.dll`). Sanctum i
 - Subscribes to the Microsoft-Windows-Threat-Intelligence provider.
 - Receives events for process creation, thread injection, and memory allocation from a trusted kernel source.
 
+## Deployment Path
+- Installed Sanctum user-mode components are kept under `C:\Program Files\HydraDragonAntivirus\hydradragon\Sanctum`.
+- Supporting binaries such as `sanctum.dll` and the kernel drivers remain deployed in Windows system locations when required.
+
 ## Driver Security
 - Designed to be resistant to PatchGuard and HyperGuard.
 - Operates under VBS (Virtualization-Based Security) constraints.

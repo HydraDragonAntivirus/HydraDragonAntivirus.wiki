@@ -8,6 +8,7 @@ A proof-of-concept EDR written in Rust that focuses on kernel-level monitoring f
 - **ETW-TI**: Subscribes to ETW (Event Tracing for Windows) Threat Intelligence telemetry.
 - **Tamper Detection**: Identifies rootkits and unauthorized changes to key system components like `ntdll.dll`.
 - **Architecture**: Includes a kernel driver, a user-mode engine (`um_engine`), and a Tauri-based GUI.
+- **Install Location**: Sanctum user-mode files are deployed under `C:\Program Files\HydraDragonAntivirus\hydradragon\Sanctum`.
 
 ## 2. Owlyshield
 A flexible EDR framework designed for novelty detection and behavioral learning.

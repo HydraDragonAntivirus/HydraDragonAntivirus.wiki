@@ -21,6 +21,8 @@ HydraDragonAntivirus is a complex, multi-component security antivirus. It requir
     ```
 2. **Setup Driver Components**: 
     - Build the `Sanctum` driver using `cargo make`.
+    - The installed Sanctum user-mode files now live under `C:\Program Files\HydraDragonAntivirus\hydradragon\Sanctum`.
+    - Legacy `%AppData%\Sanctum` and `Desktop\sanctum` content is migrated back into that Program Files directory during setup.
     - Install `MBRFilter` by right-clicking the `.inf` file and selecting 'install'.
     - Disable Secure Boot if driver installation fails.
     - If the installer disables Hyper-V, VBS, or HVCI, that step is only for Windows driver and testing compatibility in this repo.
