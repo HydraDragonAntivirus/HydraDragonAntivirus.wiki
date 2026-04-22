@@ -9,10 +9,11 @@ Compiling HydraDragonAntivirus is a complex task due to its many cross-language 
 - **Java (JDK 21)**: Ghidra and analysis scripts.
 
 ## Build Steps (Overview)
-1. **Rust Components**: Run `cargo build --release` in `HydraDragonFirewall/` and `Sanctum/`.
+1. **Rust Components**: Run `cargo build --release` in `HydraDragonFirewall/` and `Sanctum/`. Build Owlyshield user-mode binaries without the `service` feature unless you are explicitly testing service-account behavior.
 2. **Drivers**: Use the Developer Command Prompt for VS to build the `.sys` files.
 3. **Python**: Install dependencies via `poetry install` or `pip install -r requirements.txt`.
 4. **Integration**: Ensure all binary artifacts are placed in the expected `hydradragon/` subdirectories.
+5. **Launcher Entry Point**: Start the stack through `HydraDragonAntivirusLauncher` so `%APPDATA%`, `%LOCALAPPDATA%`, `%USERPROFILE%`, `%TEMP%`, and related env values resolve in the intended interactive user context.
 
 ## Debugging
 - Enable `VERBOSE_LOGGING` in the registry for driver-level info.

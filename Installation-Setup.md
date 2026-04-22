@@ -33,7 +33,8 @@ HydraDragonAntivirus is a complex, multi-component security antivirus. It requir
 4. **Initialize ClamAV**: 
     - Ensure the ClamAV database is correctly installed and updated.
 5. **Run the Antivirus**: 
-    - Execute the main entry point (e.g., `hydradragon/engine.py` or the provided launcher).
+    - Build the user-mode components in normal user-context mode and start the stack through `HydraDragonAntivirusLauncher`.
+    - Do not rely on a `service`-mode Owlyshield build for normal user-path behavior. In service mode, Windows resolves `%APPDATA%`, `%LOCALAPPDATA%`, `%USERPROFILE%`, `%TEMP%`, and similar env values in the service account context, which can break user-targeted path logic.
     - Wait for the interface to load fully (this may take several minutes).
 
 ## Usage Recommendations
