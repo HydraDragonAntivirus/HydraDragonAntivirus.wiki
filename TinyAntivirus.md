@@ -1,26 +1,35 @@
-# TinyAntivirus
+﻿# TinyAntivirus
 
-TinyAntivirus is the small C++ antivirus engine shipped in this repository for polymorphic file infector research. In its current form, the engine is focused on detecting and disinfecting `W32.Sality.PE` through the `SalityKiller` plug-in.
+TinyAntivirus 0.2 is the focused C++ antivirus engine in this repository for polymorphic malware research, repair, and conservative PE detection.
+
+Original TinyAntivirus copyright and upstream authorship remain attributed to develbranch.com / quangnh89. HydraDragon 0.2 integration, MOS work, VS2022 updates, and later extensions are credited separately to Emirhan Ucan.
+
+Copyright (C) 2016, develbranch.com.
+Copyright (C) 2026, Emirhan Ucan.
 
 ## What This Component Contains
 
-* `TinyAvCore` - core scanning, PE parsing, file system abstraction, and emulator support
-* `TinyAvConsole` - command-line scanner used to load scan modules and scan a target path
-* `SalityKiller` - plug-in module that detects and disinfects Sality-infected PE files
-* `tests/Unittests` - GoogleTest-based unit tests for the file system and scanner helpers
+- `TinyAvCore` - core scanning, PE parsing, file system abstraction, archive traversal, and emulator support
+- `TinyAvConsole` - command-line scanner used to load scan modules and scan a target path
+- `SalityKiller` - plug-in module that detects and disinfects `W32.Sality.PE`
+- `MinimalOpenSignatures (MOS)` - PE signature and conservative heuristic plug-in with runtime matching for loaded decompile databases
+- `tests/Unittests` - GoogleTest-based unit tests for file system, core API, and PE signature logic
 
 ## Detection Scope
 
-* Current detection/disinfection target: `W32.Sality.PE`
-* Primary use case: polymorphic file infector analysis and cleanup research
-* Current limitation: this is a specialized engine, not a general replacement for the rest of HydraDragon's multi-engine stack
+- Current repair target: `W32.Sality.PE`
+- Current generic PE detection layer: `MinimalOpenSignatures (MOS)`
+- Current archive support already includes `ZIP`
+- TinyAntivirus is a focused engine, not a replacement for the rest of HydraDragon's multi-engine stack
+
+> "Minimal" here is naming, not capability. The engine is not intentionally weak; it is simply the compact research engine that fits the TinyAntivirus naming line.
 
 ## Visual Studio 2022 Build Requirements
 
-* Visual Studio 2022 with the `Desktop development with C++` workload
-* Windows 10 or Windows 11 SDK
-* CMake 3.20 or newer
-* Source trees present under `TinyAntivirus\\libs\\googletest\\googletest` and `TinyAntivirus\\libs\\zlib`
+- Visual Studio 2022 with the `Desktop development with C++` workload
+- Windows 10 or Windows 11 SDK
+- CMake 3.20 or newer
+- Source trees present under `TinyAntivirus\libs\googletest\googletest` and `TinyAntivirus\libs\zlib`
 
 ## Quick Build
 
@@ -33,69 +42,80 @@ Set-Location .\TinyAntivirus
 
 If TinyAntivirus is used as a vendored folder inside HydraDragon instead of as its own standalone repository, the nested `.gitmodules` file is not activated automatically by the parent repo. In that layout, make sure the `googletest` and `zlib` source trees are already present under `TinyAntivirus\libs\`.
 
-This script does three things:
+This helper script:
 
-1. Builds GoogleTest inside a Visual Studio 2022 developer command environment.
-2. Builds zlib inside a Visual Studio 2022 developer command environment.
-3. Builds `TinyAntivirus.sln` with MSBuild from the latest installed Visual Studio 2022 instance.
-
-## Manual VS2022 Build
-
-If you want to build or debug from the IDE:
-
-1. Run `.\ci\windows\build_appveyor.bat x64 Release` once so `zlib` and `googletest` are generated in their expected build folders.
-2. Open `TinyAntivirus\TinyAntivirus.sln` in Visual Studio 2022.
-3. Select `Release|x64` or `Debug|x64`.
-4. Build the solution.
-
-`Win32` is still available. Replace `x64` with `x86` in the helper script if you want a 32-bit build.
+1. Builds GoogleTest in a Visual Studio 2022 developer command environment.
+2. Builds zlib in a Visual Studio 2022 developer command environment.
+3. Builds the TinyAntivirus projects with MSBuild from the latest installed Visual Studio 2022 instance.
 
 ## Build Outputs
 
-For `x64` builds, the main outputs are:
+For `x64` release builds, the main outputs are:
 
-* `TinyAntivirus\\x64\\Release\\TinyAvCore.lib`
-* `TinyAntivirus\\x64\\Release\\TinyAvConsole.exe`
-* `TinyAntivirus\\x64\\Release\\SalityKiller.plg`
-* `TinyAntivirus\\x64\\Release\\Unittests.exe`
+- `TinyAntivirus\x64\Release\TinyAvCore.lib`
+- `TinyAntivirus\x64\Release\TinyAvConsole.exe`
+- `TinyAntivirus\x64\Release\SalityKiller.plg`
+- `TinyAntivirus\x64\Release\MinimalOpenSignatures.plg`
+- `TinyAntivirus\x64\Release\Unittests.exe`
 
-For `Win32` builds, the same artifacts are emitted under `TinyAntivirus\\Release\\`.
+## Usage
 
-## Usage Notes
-
-Run the console scanner from the matching output directory so it can load the plug-in next to the executable:
+Run the console scanner from the output directory so it can load the plug-ins next to the executable:
 
 ```powershell
-.\TinyAvConsole.exe -d C:\sample
+.\TinyAvConsole.exe -d C:\sample -m s
+.\TinyAvConsole.exe -d C:\sample -g C:\repo\TinyAntivirus\decompile -m s
+.\TinyAvConsole.exe -d C:\sample -A 2 -D 4 -m k
 ```
 
 Common options:
 
-* `-d` - target directory to scan
-* `-m k` - disinfect mode
-* `-m s` - detect-only mode
-* `-A` - archive depth
-* `-D` - directory recursion depth
+- `-d` - target path to scan
+- `-e` - plug-in directory, default is the executable directory
+- `-g` - signature file or directory (`.cvd`, `.ivd`, `.rvd`, `.xmd` and other parseable containers)
+- `-p` - file pattern, default is `*.*`
+- `-D` - directory recursion depth, default is `-1`
+- `-A` - archive recursion depth, default is `-1`
+- `-s` - maximum file size in bytes, default is `10485760`
+- `-m s` - detect only
+- `-m k` - disinfect mode
+- `-h` - show command help
+
+If you want to load the reverse-engineered signature set from this repo directly, point `-g` to `TinyAntivirus\decompile`.
+
+When you do that, TinyAntivirus enumerates every parseable signature container in that directory, exposes the loaded database list in the console, and enables MOS runtime matching.
+
+## MOS Notes
+
+- MOS still uses the `HEUR:` verdict prefix because those verdicts are heuristic verdict types.
+- The engine name is MinimalOpenSignatures (MOS).
+- Loading decompile databases now activates MOS runtime matching and not just visibility of the files.
+- If unicorn.dll is unavailable, SalityKiller now disables itself quietly and MOS continues scanning.
+- MOS was tightened to avoid broad false positives from single weak signals; it now prefers stronger signal combinations before flagging a file.
+- Common PE section names, including driver-style sections such as `PAGE` and `INIT`, are treated more conservatively.
+
+## Core API Notes
+
+TinyAntivirusEngine now exposes a more complete `Core*` surface for local use:
+
+- automatic scan-module loading from the executable directory
+- directory-aware signature loading for the full parseable `decompile` database set, not just `xlmrd.cvd`, `xlmrd.ivd`, and `orice.rvd`
+- parser coverage for real `.cvd`, `.ivd`, and `.rvd` containers used in the `decompile` folder
+- UTF-16 <-> UTF-8 helper conversions
+- last-open-error pointer for callers that want low-level status inspection
 
 ## Future Roadmap
 
-The following items are the practical next steps for the TinyAntivirus engine inside HydraDragon. Linux is intentionally out of scope for this roadmap for now.
+Linux is intentionally out of scope here.
 
-* Improve Sality detection coverage, especially for additional variants and less brittle repair heuristics.
-* Expand scan modules to detect and disinfect other polymorphic file infectors such as Virut and Polip.
-* Add more archive readers so the engine can inspect `RAR`, `7z`, `gzip`, and `cab` containers without depending only on ZIP support.
-* Add a memory-backed `IVirtualFs` implementation so modules can scan memory dumps and process images with the same scanner abstractions used for files.
-* Prefer generic disinfection and repair over deletion:
-  restore original entry points when possible,
-  rebuild damaged sections or headers when confidence is high,
-  quarantine or fall back to delete only when the file cannot be repaired safely.
-* Rework the emulator sandbox plan around modern Windows-focused emulation backends instead of the old Chrome sandbox idea:
-  evaluate [Speakeasy](https://github.com/mandiant/speakeasy) for modeled Windows user-mode and kernel-mode malware emulation,
-  evaluate [Qiling Windows emulation](https://github.com/qilingframework/qiling/wiki/Windows-Emulation) for API, registry, and virtual filesystem emulation,
-  keep the emulator module focused on coverage, observability, and repair hints rather than only destructive cleanup.
-* Improve the update module so new scan modules and signatures can be delivered without forcing a full rebuild.
-* Replace high-level file APIs with lower-level file handling where it materially improves reliability during disinfection and locked-file repair.
+- Improve Sality detection and repair coverage for more variants.
+- Add detect/disinfect modules for Virut and Polip.
+- Add more archive readers: `RAR`, `7z`, `gzip`, and `cab`.
+- Expand memory scanning with a memory-backed `IVirtualFs` path and safer in-memory repair work.
+- Prefer generic repair and quarantine over deleting critical files whenever repair confidence is sufficient.
+- Continue modernizing the emulator side with Windows-focused alternatives instead of the old Chrome sandbox idea.
+- Improve the update module so signatures and plug-ins can be refreshed without a full rebuild.
+- Replace high-level file APIs with lower-level file handling where that materially improves repair reliability.
 
-## Why This Matters In HydraDragon
 
-HydraDragon already combines multiple engines and analysis layers. TinyAntivirus adds a focused research path for polymorphic file infectors, especially Sality-like cases where disinfection logic matters, not only detection.
+
