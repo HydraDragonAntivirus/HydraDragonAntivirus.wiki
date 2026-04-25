@@ -5,7 +5,7 @@ HydraDragon provides a sophisticated pipeline for reversing and analyzing Python
 ## Supported Formats
 - **PyInstaller**: Custom extraction of `.exe` stubs to recover `.pyc` and metadata.
 - **PyArmor**: Specialized modules for handling obfuscated scripts in versions 7, 8, and 9.
-- **Nuitka**: Support for de-compiling C-transpiled Python binaries.
+- **Nuitka**: Support for de-compiling C-transpiled Python binaries (with help of https://github.com/DimaReverse/nuitka-static-unpacker).
 - **cx_Freeze**: Extraction of embedded library archives.
 
 ## Toolchain
