@@ -34,7 +34,7 @@ HydraDragonAntivirus is a complex, multi-component security antivirus. It requir
 
     ```bash
 
-    git clone https://gitlab.com/hydradragonav/hydradragonav.git
+    git clone https://github.com/HydraDragonAntivirus/HydraDragonAntivirus.git
 
     cd HydraDragonAntivirus
 
