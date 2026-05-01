@@ -24,7 +24,7 @@ HydraDragonAntivirus is a complex, multi-component security antivirus. It requir
 
     - Windows Driver Kit (WDK) for driver components
 
-    - JDK 21+ for Ghidra
+    - JDK 25+ for Ghidra
 
 
 
