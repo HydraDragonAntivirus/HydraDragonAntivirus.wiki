@@ -68,7 +68,7 @@ HydraDragonAntivirus is a complex, multi-component security antivirus. It requir
 
 5. **Run the Antivirus**: 
 
-    - Build the user-mode components in normal user-context mode and start the stack through `HydraDragonAntivirusLauncher`.
+    - Build the user-mode components in normal user-context mode and start the stack through `HydraDragonLauncher`.
 
     - Do not rely on a `service`-mode Owlyshield build for normal user-path behavior. In service mode, Windows resolves `%APPDATA%`, `%LOCALAPPDATA%`, `%USERPROFILE%`, `%TEMP%`, and similar env values in the service account context, which can break user-targeted path logic.
 

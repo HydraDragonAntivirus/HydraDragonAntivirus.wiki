@@ -28,7 +28,7 @@ Compiling HydraDragonAntivirus is a complex task due to its many cross-language 
 
 4. **Integration**: Ensure all binary artifacts are placed in the expected `hydradragon/` subdirectories.
 
-5. **Launcher Entry Point**: Start the stack through `HydraDragonAntivirusLauncher` so `%APPDATA%`, `%LOCALAPPDATA%`, `%USERPROFILE%`, `%TEMP%`, and related env values resolve in the intended interactive user context.
+5. **Launcher Entry Point**: Start the stack through `HydraDragonLauncher` so `%APPDATA%`, `%LOCALAPPDATA%`, `%USERPROFILE%`, `%TEMP%`, and related env values resolve in the intended interactive user context.
 
 
 
