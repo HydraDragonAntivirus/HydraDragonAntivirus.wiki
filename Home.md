@@ -10,7 +10,16 @@ Welcome to the official wiki for **Hydra Dragon Antivirus**, a unified framework
 
 HydraDragon is a comprehensive security suite designed for research, malware analysis experimentation, and deep system defense. It combines multiple detection engines, EDR/XDR components, and low-level protection mechanisms to provide a powerful local-only antivirus.
 
-> **Note**: This project is strictly for **x86-64 Windows** only. aarch64 and other architectures are currently not supported.
+> **Note**: This project is strictly for **x86-64 Windows 11** only. Windows 10 is no longer supported. aarch64 and other architectures are currently not supported.
+
+
+
+## ⚡ Quick Links
+
+- **New here?** Start with the [[Quick-Start-Guide]] — get running in under 10 minutes.
+- **Building from source?** See [[Developer-Guide]] — complete build instructions.
+- **Having issues?** Check [[Troubleshooting]] — common problems and solutions.
+- **Looking for settings?** See [[Configuration-Reference]] — full parameter reference.
 
 
 
@@ -20,13 +29,15 @@ HydraDragon is a comprehensive security suite designed for research, malware ana
 
 ### 🏗️ Core & Architecture
 
-- [[Architecture]]: High-level system design and integration.
+- [[Architecture]]: High-level system design, data flow diagrams, and component interactions.
 
-- [[IPC-Communication]]: Named pipe communication between components.
+- [[IPC-Communication]]: Named pipe protocols, message formats, and security.
 
-- [[Logging-Forensics]]: Where to find logs and analysis artifacts.
+- [[API-Documentation]]: Full API reference including pipe definitions, JSON-RPC, and message schemas.
 
-- [[Performance-Optimization]]: Caching and thread-pooling details.
+- [[Logging-Forensics]]: Log locations, formats, forensic artifacts, and analysis examples.
+
+- [[Performance-Optimization]]: Caching, threading, memory/CPU tuning, and benchmarks.
 
 
 
@@ -40,15 +51,15 @@ HydraDragon is a comprehensive security suite designed for research, malware ana
 
 - [[AI-ML-Models]]: Predictive detection and novelty engines.
 
-- [[Behavioral-Engine-HIPS]]: Dynamic monitoring and protection.
+- [[Behavioral-Engine-HIPS]]: Dynamic monitoring, YAML rules, and HIPS alerts.
 
-- [[TinyAntivirus]]: TinyAntivirus is an open source antivirus engine designed for detecting polymorphic virus and disinfecting it. 
+- [[TinyAntivirus]]: Polymorphic virus detection and disinfection engine.
 
 
 
 ### 🛡️ EDR & Protection
 
-- [[EDR-XDR-Components]]: Overview of the EDR stack.
+- [[EDR-XDR-Components]]: Overview of the EDR stack (Sanctum, Owlyshield, OpenEDR).
 
 - [[Sanctum-Driver]]: Kernel-level syscall monitoring (Win 11).
 
@@ -64,7 +75,7 @@ HydraDragon is a comprehensive security suite designed for research, malware ana
 
 - [[Network-Security]]: Overview of the firewall layer.
 
-- [[Firewall-Deep-Packet-Inspection]]: DPI and entropy analysis.
+- [[Firewall-Deep-Packet-Inspection]]: DPI, TLS interception, and entropy analysis.
 
 - [[Firewall-Rule-Logic]]: Blocking logic and default-deny policy.
 
@@ -92,15 +103,25 @@ HydraDragon is a comprehensive security suite designed for research, malware ana
 
 
 
-### 🚀 Getting Started & FAQ
+### 🚀 Getting Started & Reference
 
-- [[Installation-Setup]]: Requirements and installation guide.
+- [[Quick-Start-Guide]]: Get running in 10 minutes.
 
-- [[Developer-Guide]]: Compiling the project from source.
+- [[Installation-Setup]]: Detailed requirements and installation guide.
 
-- [[Security-Policies]]: Anti-analysis and sample policies.
+- [[Configuration-Reference]]: Full settings.json, YAML rule, and firewall rule reference.
+
+- [[Developer-Guide]]: Compiling from source, build steps, and CI/CD.
+
+- [[Security-Best-Practices]]: Driver signing, cloud trust, hardening checklist.
+
+- [[Contributing]]: How to contribute code, rules, and reports.
 
 - [[Troubleshooting]]: Common issues and FAQ.
+
+- [[Glossary]]: Technical terms and abbreviations.
+
+- [[Security-Policies]]: Anti-analysis and sample policies.
 
 - [[Roadmap]]: Future plans and planned improvements.
 

@@ -8,11 +8,13 @@ HydraDragonAntivirus is a complex, multi-component security antivirus. It requir
 
 ## Prerequisites
 
-- **Operating System**: Windows 11 (Windows 10 is no longer officially supported).
+- **Operating System**: Windows 11 (25H2 and later recommended). Windows 10 is no longer officially supported.
 
 - **RAM**: Minimum 8 GB (3 GB for ClamAV, 5 GB for other engines).
 
 - **Storage**: Sufficient disk space is needed as the antivirus logs extensive data and handles large signature databases.
+
+- **Long Paths**: Must be enabled — see [[Quick-Start-Guide]] for instructions.
 
 - **Development Tools**: 
 
@@ -25,6 +27,8 @@ HydraDragonAntivirus is a complex, multi-component security antivirus. It requir
     - Windows Driver Kit (WDK) for driver components
 
     - JDK 25+ for Ghidra
+
+> **Tip:** The release installer is built with Inno Setup. You can extract compiled binaries without running the installer using `innounp` or `innoextract`.
 
 
 
