@@ -61,9 +61,9 @@ HydraDragonAntivirus is a complex, multi-component security framework intended s
 
     - Legacy `%AppData%\Sanctum` and `Desktop\sanctum` content is migrated back into that Program Files directory during setup.
 
-    - Install `MBRFilter` by right-clicking the `.inf` file and selecting 'install'.
+    - Install `MBRFilter` by right-clicking the `.inf` file and selecting 'install'. **Note:** The driver is now configured as a `BOOT_START` filter (ServiceType 0) to protect the Master Boot Record during the earliest stages of the Windows boot process.
 
-    - Disable Secure Boot if driver installation fails.
+    - Disable Secure Boot if driver installation fails, as test-signed drivers require `testsigning on` in BCD.
 
 3. **Configure Firewall**: 
 
@@ -77,11 +77,11 @@ HydraDragonAntivirus is a complex, multi-component security framework intended s
 
 5. **Run the Antivirus**: 
 
-    - Build the user-mode components in normal user-context mode and start the stack through `HydraDragonLauncher`.
+    - Start the **HydraDragon Unified Service** (`HydraDragonService`). This service will automatically orchestrate the sequential launch of the ELAM installer, PPL Runner, UM Engine, and the GUI.
 
-    - Do not rely on a `service`-mode Owlyshield build for normal user-path behavior. In service mode, Windows resolves `%APPDATA%`, `%LOCALAPPDATA%`, `%USERPROFILE%`, `%TEMP%`, and similar env values in the service account context, which can break user-targeted path logic.
+    - The service also provides **Active Supervision**, monitoring the C++ and Python engines and automatically restarting them if they crash.
 
-    - Wait for the interface to load fully (this may take several minutes).
+    - Wait for the interface to load fully (this may take several minutes as signature databases initialize).
 
 
 

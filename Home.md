@@ -10,6 +10,8 @@ Welcome to the official wiki for **Hydra Dragon Antivirus**, a unified framework
 
 HydraDragon is a comprehensive security suite designed for research, malware analysis experimentation, and deep system defense. It combines multiple detection engines, EDR/XDR components, and low-level protection mechanisms to provide a powerful local-only antivirus.
 
+The entire suite is managed by a **Unified Service Orchestrator** (`HydraDragonService`), which handles component lifecycle, engine supervision, and automatic crash recovery for the C++ and Python engines.
+
 > **Note**: This project is strictly for **x86-64 Windows 11** only. Windows 10 is no longer supported. aarch64 and other architectures are currently not supported.
 >
 > **⚠️ NOTICE: This repository is intended strictly for EXPERT MALWARE ANALYSTS and SECURITY RESEARCHERS. It contains experimental low-level system components and security drivers that require professional expertise to deploy and analyze safely.**

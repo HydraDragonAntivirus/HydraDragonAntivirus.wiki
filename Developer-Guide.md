@@ -171,7 +171,7 @@ C:\Program Files\HydraDragonAntivirus\
 │   └── HydraDragonFirewall\
 │       ├── json\                   # settings.json, rules
 │       └── hydradragonfirewall.exe
-├── HydraDragonLauncher.exe
+├── HydraDragonService.exe          # Unified Service Orchestrator
 └── drivers\                        # .sys + .inf files
 ```
 
@@ -248,6 +248,7 @@ The project uses GitHub Actions for automated builds. Key workflows:
 | `vs2022owlyshield.yml` | Build Owlyshield (Debug + Release) |
 | `vs2022hydradragonav.yml` | Build HydraDragon AV components |
 | `vs2022tinyantivirus.yml` | Build TinyAntivirus engine |
+| `vs2022hydradragonservice.yml` | Build Unified Service Orchestrator |
 | `vs2022mbrfilter.yml` | Build MBRFilter driver |
 | `vs2022pyasprotection.yml` | Build PYAS Protection driver |
 | `vs2022reddbg.yml` | Build RedDbg driver |

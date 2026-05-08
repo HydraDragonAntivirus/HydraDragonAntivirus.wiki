@@ -10,7 +10,7 @@ HydraDragonAntivirus is designed as a multi-layered security antivirus, integrat
 │                                                                              │
 │  ┌─────────────────┐   ┌──────────────────┐   ┌──────────────────────────┐  │
 │  │  HydraDragon    │   │  Firewall GUI    │   │  Sanctum GUI             │  │
-│  │  Launcher       │   │  (Tauri/Rust)    │   │  (Tauri/Rust)            │  │
+│  │  Service (C#)   │   │  (Tauri/Rust)    │   │  (Tauri/Rust)            │  │
 │  └───────┬─────────┘   └───────┬──────────┘   └───────┬──────────────────┘  │
 │          │                     │                       │                     │
 │  ┌───────▼─────────────────────▼───────────────────────▼──────────────────┐  │
@@ -60,12 +60,19 @@ HydraDragonAntivirus is designed as a multi-layered security antivirus, integrat
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-## Core Hub: `antivirus.py`
+## Core Hub: `HydraDragonService`
 
-The `hydradragon/antivirus_scripts/antivirus.py` script acts as the central integration point. It orchestrates the following:
-- **Real-Time Protection (RTP)**: Monitors system events and file access.
+The `HydraDragonService` is the primary orchestrator for the entire usermode security stack. It provides:
+- **Sequential Initialization**: Executes the ELAM installer, starts the PPL Runner service, and launches all engines in the correct order.
+- **Active Supervision**: Monitors the **C++ AV Engine** (`HydraDragonAV.exe`) and the **Python Core** (`antivirus.py`), automatically restarting them if they fail.
+- **Environment Management**: Configures critical system paths (`SANCTUM_HOME`) for all child processes.
+
+### Central Integration: `antivirus.py`
+
+The `hydradragon/antivirus_scripts/antivirus.py` script acts as the central analysis hub. It orchestrates:
+- **Real-Time Protection (RTP)**: Monitors system events and file access via kernel notifications.
 - **Inter-Process Communication (IPC)**: Uses Named Pipes to communicate with the EDR components (`Sanctum`, `Owlyshield`) and the `Firewall`.
-- **Scan Engine Orchestration**: Dispatches scan requests to ClamAV, YARA-X, AI/ML models, and specialized analysis tools (unpackers/decompilers).
+- **Scan Engine Orchestration**: Dispatches scan requests to ClamAV, YARA-X, AI/ML models, and specialized analysis tools.
 
 ## Layers of Defense
 
@@ -166,8 +173,8 @@ The Firewall operates independently but can be configured to block malicious bea
 
 | Failure | Recovery |
 |---|---|
-| Pipe disconnection | Automatic reconnect with exponential backoff |
-| Driver crash | Self-protection driver restarts AV processes |
+| Driver crash | Boot-start MBRFilter/Sanctum ensures baseline protection |
+| Engine crash | HydraDragonService restarts processes with backoff |
 | Cloud unreachable | Graceful degradation to local-only analysis |
 | Scan engine timeout | Bounded thread pool prevents cascading failures |
 | Quarantine full | Logs warning, oldest entries pruned if `prune_old_logs` enabled |

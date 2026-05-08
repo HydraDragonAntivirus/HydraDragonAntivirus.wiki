@@ -67,12 +67,12 @@ Edit `HydraDragonFirewall/json/settings.json` and set:
    - **MBRFilter**: Right-click the `.inf` file → Install.
    - **PYAS_Protection**: Follow the driver signing guide.
 
-## ▶️ Step 3: Launch
+Start the **HydraDragon Unified Service** via the Services manager or Command Prompt:
+```powershell
+sc start HydraDragonService
+```
 
-Start the stack through **HydraDragonLauncher**:
-```
-C:\Program Files\HydraDragonAntivirus\HydraDragonLauncher.exe
-```
+> **Note:** The service will automatically launch all core components (AV Engine, EDR Core, PPL Runner, and GUI) in the correct sequence.
 
 > **Note:** First launch may take several minutes while loading signature databases and initializing engines.
 
