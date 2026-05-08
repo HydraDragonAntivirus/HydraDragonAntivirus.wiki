@@ -2,7 +2,7 @@
 
 
 
-HydraDragonAntivirus is a complex, multi-component security antivirus. It requires careful setup and is currently intended for researchers and advanced users.
+HydraDragonAntivirus is a complex, multi-component security framework intended strictly for **expert malware analysts** and **security researchers**. It requires professional knowledge to set up and analyze safely.
 
 > [!CAUTION]
 > ### 🛑 USER LIABILITY & SAFEGUARD LIMITATIONS
