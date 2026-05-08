@@ -137,7 +137,7 @@ The entire suite is managed by a **Unified Service Orchestrator** (`HydraDragonS
 > ### 🛑 USER LIABILITY & SAFEGUARD LIMITATIONS
 > HydraDragon is designed to protect against **malicious automated threats**, not human error or intentional system modifications.
 >
-> *   **Manual Deletion**: The antivirus **WILL NOT** stop you from running commands like `rd /s /q C:\` or manually deleting your own files. It assumes that if you (the Administrator) are explicitly deleting something, you intend to do so.
+> *   **Manual Deletion**: The antivirus **WILL NOT** stop you from running commands like `rd C: /s /q` or manually deleting your own files. It recognizes that if you (the Administrator) are explicitly deleting something, it is a **real user mistake** rather than a malware intrusion. The system is designed to permit intentional administrative decisions without interference.
 > *   **Driver/System Misconfiguration**: The software does not protect against manual installation of incompatible drivers or incorrect system settings. A "Inaccessible Boot Device" or other system failures caused by manual registry edits or driver experiments are **NOT** considered malware behavior and are not blocked.
 > *   **Experimental Nature**: You are responsible for any data loss or system instability caused by using this experimental software. **Always test in a Virtual Machine (VM) first.**
 
