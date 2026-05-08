@@ -8,7 +8,6 @@ Due to the deep integration of kernel-level drivers and security services, stand
 3. The uninstaller will:
    - Stop and **DELETE** all system services (edrsvc, hydradragon, etc.).
    - **DISABLE Windows Test Signing mode** (`bcdedit /set testsigning off`).
-   - **RE-ENABLE Windows Hypervisor, VBS, and HVCI stack**.
    - Remove driver registrations and INF store entries.
 4. **Accept the warning**: The uninstaller will notify you that a full cleanup requires a reboot into Safe Mode.
 
