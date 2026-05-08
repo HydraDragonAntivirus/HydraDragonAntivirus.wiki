@@ -119,6 +119,8 @@ HydraDragon is a comprehensive security suite designed for research, malware ana
 
 - [[Troubleshooting]]: Common issues and FAQ.
 
+- [[Uninstallation]]: Complete removal guide for drivers and services.
+
 - [[Glossary]]: Technical terms and abbreviations.
 
 - [[Security-Policies]]: Anti-analysis and sample policies.

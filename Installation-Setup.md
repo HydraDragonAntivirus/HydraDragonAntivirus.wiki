@@ -98,3 +98,7 @@ The default quarantine directory is located at:
 
 `C:\ProgramData\HydraDragonAntivirus\Quarantine`
 
+## Uninstallation
+
+For complete removal instructions, including driver cleanup and Safe Mode procedures, please see the **[[Uninstallation]]** guide.
+
