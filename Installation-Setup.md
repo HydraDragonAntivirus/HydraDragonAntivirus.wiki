@@ -103,7 +103,15 @@ The default quarantine directory is located at:
 
 `C:\ProgramData\HydraDragonAntivirus\Quarantine`
 
+## Troubleshooting & Logs
+
+If the antivirus interface doesn't load or a protection component fails to start, check the following logs:
+
+*   **Core AV/EDR Engines**: Check the logs at `%ProgramFiles%\HydraDragonAntivirus\hydradragon\antivirus_scripts\log\`.
+*   **Sanctum Usermode Engine**: Check `%ProgramFiles%\HydraDragonAntivirus\hydradragon\Sanctum\logs\sanctum.log`.
+*   **Sanctum PPL Runner**: This component does not log to a file. Look in the **Windows Event Viewer** under `Windows Logs -> Application` (Source: `SanctumPPLRunner`).
+*   **Main Service Orchestrator**: Check the **Windows Event Viewer** (Source: `HydraDragonService`).
+
 ## Uninstallation
 
 For complete removal instructions, including driver cleanup and Safe Mode procedures, please see the **[[Uninstallation]]** guide.
-
