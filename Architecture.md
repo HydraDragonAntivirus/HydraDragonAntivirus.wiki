@@ -186,4 +186,6 @@ HydraDragon uses a **Zero-Disk Rule Architecture** to prevent post-infection tam
 1. **Authenticated Memory Push**: All kernel-mode protection rules (File, Process, Registry, and Hooking) are pushed into memory by the `sanctum_ppl_runner.exe`.
 2. **PPL Enforcement**: The communication channel is gated by Windows Antimalware ProtectedLight (PPL). Only a process with the correct PPL signer and image identity can modify the kernel's active security policy.
 3. **Boot-Time Resilience**: Drivers initialize in an "Awaiting Rules" state, avoiding boot-time file I/O races and ensuring that the system is protected as soon as the PPL runner initializes.
+4. **Defense Against Early-Boot Sabotage**: By embedding rules within the PPL-protected runner, we prevent malware from tampering with rule files. To defend against **early-launched malware** that attempts to delete the AV binaries before they can start, HydraDragon utilizes **ELAM (Early Launch Anti-Malware)** to establish a trusted boot-chain before third-party code executes.
+
 

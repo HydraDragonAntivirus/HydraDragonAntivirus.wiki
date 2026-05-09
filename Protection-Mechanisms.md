@@ -37,3 +37,5 @@ The driver-to-service communication pipeline is hardened using Windows **Antimal
 - **Memory-Resident Rules**: To eliminate vulnerabilities associated with hardcoded disk paths (Directory Squatting, TOCTOU), drivers no longer read rule files from disk.
 - **PPL Injection**: Rules are pushed directly into kernel memory by the `sanctum_ppl_runner.exe` via an authenticated IOCTL channel.
 - **Identity Verification**: Drivers verify the runner's identity using image-name suffix validation and PPL process protection, ensuring only the trusted runner can modify security policies.
+- **Early-Boot Sabotage**: This model specifically addresses the risk where **early-launched malware** attempts to delete or "neutralize" the AV files on disk before the service starts. While memory-resident rules protect against configuration poisoning, the system relies on **ELAM** and **PPL** to prevent the deletion of the AV binaries themselves during the critical boot window.
+
