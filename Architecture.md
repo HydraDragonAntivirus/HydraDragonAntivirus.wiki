@@ -178,3 +178,12 @@ The Firewall operates independently but can be configured to block malicious bea
 | Cloud unreachable | Graceful degradation to local-only analysis |
 | Scan engine timeout | Bounded thread pool prevents cascading failures |
 | Quarantine full | Logs warning, oldest entries pruned if `prune_old_logs` enabled |
+
+## Hardened Rule Delivery Model
+
+HydraDragon uses a **Zero-Disk Rule Architecture** to prevent post-infection tampering and path-based attacks:
+
+1. **Authenticated Memory Push**: All kernel-mode protection rules (File, Process, Registry, and Hooking) are pushed into memory by the `sanctum_ppl_runner.exe`.
+2. **PPL Enforcement**: The communication channel is gated by Windows Antimalware ProtectedLight (PPL). Only a process with the correct PPL signer and image identity can modify the kernel's active security policy.
+3. **Boot-Time Resilience**: Drivers initialize in an "Awaiting Rules" state, avoiding boot-time file I/O races and ensuring that the system is protected as soon as the PPL runner initializes.
+

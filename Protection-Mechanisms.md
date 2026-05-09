@@ -32,3 +32,8 @@ The antivirus integrates **HyperDbg** for hypervisor-based protection and debugg
 The antivirus framework is designed to be resilient against process-level attacks.
 - **User-Mode Hooking**: Injected DLLs provide an additional layer of process monitoring and intervention.
 - **Controller Interaction**: A service component interacts with the injected DLLs for real-time control.
+## 7. Hardened Rule Communication
+The driver-to-service communication pipeline is hardened using Windows **Antimalware ProtectedLight (PPL)**.
+- **Memory-Resident Rules**: To eliminate vulnerabilities associated with hardcoded disk paths (Directory Squatting, TOCTOU), drivers no longer read rule files from disk.
+- **PPL Injection**: Rules are pushed directly into kernel memory by the `sanctum_ppl_runner.exe` via an authenticated IOCTL channel.
+- **Identity Verification**: Drivers verify the runner's identity using image-name suffix validation and PPL process protection, ensuring only the trusted runner can modify security policies.
