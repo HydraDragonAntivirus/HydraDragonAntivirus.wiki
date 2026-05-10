@@ -173,7 +173,7 @@ The Firewall operates independently but can be configured to block malicious bea
 
 | Failure | Recovery |
 |---|---|
-| Driver crash | Boot-start MBRFilter/Sanctum ensures baseline protection |
+| Driver crash | Boot-start MBRFilter ensures baseline protection; others reload via Auto-Start (2) |
 | Engine crash | HydraDragonService restarts processes with backoff |
 | Cloud unreachable | Graceful degradation to local-only analysis |
 | Scan engine timeout | Bounded thread pool prevents cascading failures |
