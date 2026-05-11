@@ -36,8 +36,6 @@ The antivirus framework is designed to be resilient against process-level attack
 ## 7. Hardened Rule Communication & Zero-Trust Identity
 The driver-to-service communication pipeline is hardened using Windows **Antimalware ProtectedLight (PPL)** to enforce a suite-wide Zero-Trust architecture.
 - **Memory-Resident Rules**: To eliminate vulnerabilities associated with hardcoded disk paths (Directory Squatting, TOCTOU), drivers no longer read rule files from disk.
-- **PPL Injection**: Rules and management commands are pushed directly into kernel memory by the `sanctum_ppl_runner.exe` via an authenticated IOCTL channel.
-- **Suite-Wide Enforcement**: Core security drivers—including **Sanctum, OpenEDR, MBRFilter, SimplePYAS, and Owlyshield**—refuse to accept commands unless the caller is verified as a PPL process.
 - **Exemptions**: Debugger components (**HyperDbg** and **RedDbg**) are exempt from this requirement to ensure they can be started normally by analysts for system debugging and research.
 - **Cryptographic Identity Verification**: Drivers verify the runner's identity using standard Windows PPL checks (Protected Process Light with Antimalware signer). This eliminates reliance on brittle absolute paths and ensures that even an Administrator cannot easily spoof the identity of the trusted security runner.
 - **Early-Boot Sabotage**: This model specifically addresses the risk where **early-launched malware** attempts to delete or "neutralize" the AV files on disk before the service starts. While memory-resident rules protect against configuration poisoning, the system relies on **ELAM** and **PPL** to prevent the deletion of the AV binaries themselves during the critical boot window.
