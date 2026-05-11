@@ -183,9 +183,6 @@ The Firewall operates independently but can be configured to block malicious bea
 
 HydraDragon uses a **Zero-Disk Rule Architecture** to prevent post-infection tampering and path-based attacks:
 
-1. **Authenticated Memory Push**: All kernel-mode protection rules (File, Process, Registry, and Hooking) are pushed into memory by the `sanctum_ppl_runner.exe`.
-2. **PPL Enforcement**: The communication channel is gated by Windows Antimalware ProtectedLight (PPL). Only a process with the correct PPL signer and image identity can modify the kernel's active security policy.
-3. **Boot-Time Resilience**: Drivers initialize in an "Awaiting Rules" state, avoiding boot-time file I/O races and ensuring that the system is protected as soon as the PPL runner initializes.
-4. **Defense Against Early-Boot Sabotage**: By embedding rules within the PPL-protected runner, we prevent malware from tampering with rule files. To defend against **early-launched malware** that attempts to delete the AV binaries before they can start, HydraDragon utilizes **ELAM (Early Launch Anti-Malware)** to establish a trusted boot-chain before third-party code executes.
-
-
+ 1. **Zero Disk Dependency**: Kernel drivers no longer read configuration or exclusion rules from hardcoded disk paths (e.g., `C:\Program Files\HydraDragonAntivirus\hydradragon`). This eliminates **Directory Squatting** and **TOCTOU (Time-of-Check to Time-of-Use)** vulnerabilities where an attacker could replace or "poison" rule files before the driver initializes.
+ 2. **Early-Boot Resilience**: By moving rules from disk to memory, we mitigate attacks where **early-launched malware** attempts to delete or replace rule files before the AV service starts. However, in a "Post-Infection" scenario where malware has already achieved persistence, it may attempt to delete the AV binaries themselves. To defend against this, HydraDragon relies on **ELAM (Early Launch Anti-Malware)** and **PPL (Protected Process Lite)** to ensure the antivirus core initializes and protects itself before third-party malicious code can execute.
+ 
