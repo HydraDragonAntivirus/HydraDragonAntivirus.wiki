@@ -34,7 +34,8 @@ The antivirus framework is designed to be resilient against process-level attack
 - **User-Mode Hooking**: Injected DLLs provide an additional layer of process monitoring and intervention.
 - **Controller Interaction**: A service component interacts with the injected DLLs for real-time control.
 ## 7. Hardened Rule Communication & Zero-Trust Identity
-The driver-to-service communication pipeline is hardened using Windows **Antimalware ProtectedLight (PPL)** to enforce a suite-wide Zero-Trust architecture.
+HydraDragon uses a **Zero-Disk Rule Architecture** to prevent post-infection tampering and path-based attacks (For Kernel):
+
 - **Memory-Resident Rules**: To eliminate vulnerabilities associated with hardcoded disk paths (Directory Squatting, TOCTOU), drivers no longer read rule files from disk.
 - **Exemptions**: Debugger components (**HyperDbg** and **RedDbg**) are exempt from this requirement to ensure they can be started normally by analysts for system debugging and research.
 - **Cryptographic Identity Verification**: Drivers verify the runner's identity using standard Windows PPL checks (Protected Process Light with Antimalware signer). This eliminates reliance on brittle absolute paths and ensures that even an Administrator cannot easily spoof the identity of the trusted security runner.
