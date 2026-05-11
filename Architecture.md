@@ -180,6 +180,7 @@ The Firewall operates independently but can be configured to block malicious bea
 | Quarantine full | Logs warning, oldest entries pruned if `prune_old_logs` enabled |
 
 ## Hardened Rule Delivery Model
+
 HydraDragon uses a **Zero-Disk Rule Architecture** to prevent post-infection tampering and path-based attacks (For Kernel):
 
  1. **Zero Disk Dependency**: Kernel drivers no longer read configuration or exclusion rules from hardcoded disk paths (e.g., `C:\Program Files\HydraDragonAntivirus\hydradragon`). This eliminates **Directory Squatting** and **TOCTOU (Time-of-Check to Time-of-Use)** vulnerabilities where an attacker could replace or "poison" rule files before the driver initializes.
