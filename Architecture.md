@@ -34,7 +34,7 @@ HydraDragonAntivirus is designed as a multi-layered security antivirus, integrat
 │  │  Engine (Rust)  │   │  (C++ EDR)       │   │  (Polymorphic Scanner)   │  │
 │  │                 │   │                  │   │                          │  │
 │  │  • WinDivert    │   │  • Process Mon   │   │  • Disinfection          │  │
-│  │  • DPI          │   │  • Valkyrie Cloud│   │  • Signature Matching    │  │
+│  │  • DPI          │   │  • Valkyrie Cloud│   │  • Sality detection      │
 │  │  • TLS Proxy    │   │  • Self-Protect  │   │  • Heuristic Detection   │  │
 │  │  • Rule Engine  │   │                  │   │                          │  │
 │  └─────────────────┘   └──────────────────┘   └──────────────────────────┘  │
