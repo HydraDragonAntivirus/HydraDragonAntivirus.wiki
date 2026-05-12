@@ -77,9 +77,7 @@ HydraDragonAntivirus is a complex, multi-component security framework intended s
 
 5. **Run the Antivirus**: 
 
-    - Start the **HydraDragon Unified Service** (`HydraDragonService`). This service will automatically orchestrate the sequential launch of the ELAM installer, PPL Runner, UM Engine, and the GUI.
-
-    - The service also provides **Active Supervision**, monitoring the C++ and Python engines and automatically restarting them if they crash.
+    - Start the **HydraDragonLauncher** (`hydradragonlauncher`). This launcher will automatically orchestrate the sequential launch of the ELAM installer, PPL Runner, UM Engine, and the GUI.
 
     - Wait for the interface to load fully (this may take several minutes as signature databases initialize).
 
@@ -110,7 +108,7 @@ If the antivirus interface doesn't load or a protection component fails to start
 *   **Core AV/EDR Engines**: Check the logs at `%ProgramFiles%\HydraDragonAntivirus\hydradragon\antivirus_scripts\log\`.
 *   **Sanctum Usermode Engine**: Check `%ProgramFiles%\HydraDragonAntivirus\hydradragon\Sanctum\logs\sanctum.log`.
 *   **Sanctum PPL Runner**: This component does not log to a file. Look in the **Windows Event Viewer** under `Windows Logs -> Application` (Source: `SanctumPPLRunner`).
-*   **Main Service Orchestrator**: Check the **Windows Event Viewer** (Source: `HydraDragonService`).
+Check the **Windows Event Viewer** for other logs.
 
 ## Uninstallation
 

@@ -10,7 +10,7 @@ HydraDragonAntivirus is designed as a multi-layered security antivirus, integrat
 │                                                                              │
 │  ┌─────────────────┐   ┌──────────────────┐   ┌──────────────────────────┐  │
 │  │  HydraDragon    │   │  Firewall GUI    │   │  Sanctum GUI             │  │
-│  │  Service (C#)   │   │  (Tauri/Rust)    │   │  (Tauri/Rust)            │  │
+│  │  Launcher (Rust)│   │  (Tauri/Rust)    │   │  (Tauri/Rust)            │  │
 │  └───────┬─────────┘   └───────┬──────────┘   └───────┬──────────────────┘  │
 │          │                     │                       │                     │
 │  ┌───────▼─────────────────────▼───────────────────────▼──────────────────┐  │
@@ -60,9 +60,9 @@ HydraDragonAntivirus is designed as a multi-layered security antivirus, integrat
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-## Core Hub: `HydraDragonService`
+## Core Hub: `HydraDragonLauncher`
 
-The `HydraDragonService` is the primary orchestrator for the entire usermode security stack. It provides:
+The `HydraDragonLauncher` is the primary orchestrator for the entire usermode security stack. It provides:
 - **Sequential Initialization**: Executes the ELAM installer, starts the PPL Runner service, and launches all engines in the correct order.
 - **Active Supervision**: Monitors the **C++ AV Engine** (`HydraDragonAV.exe`) and the **Python Core** (`antivirus.py`), automatically restarting them if they fail.
 - **Environment Management**: Configures critical system paths (`SANCTUM_HOME`) for all child processes.
@@ -174,7 +174,7 @@ The Firewall operates independently but can be configured to block malicious bea
 | Failure | Recovery |
 |---|---|
 | Driver crash | Boot-start MBRFilter ensures baseline protection; others reload via Auto-Start (2) |
-| Engine crash | HydraDragonService restarts processes with backoff |
+| Engine crash | HydraDragonLauncher restarts processes with backoff |
 | Cloud unreachable | Graceful degradation to local-only analysis |
 | Scan engine timeout | Bounded thread pool prevents cascading failures |
 | Quarantine full | Logs warning, oldest entries pruned if `prune_old_logs` enabled |
