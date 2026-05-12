@@ -44,10 +44,10 @@ HydraDragonAntivirus is designed as a multi-layered security antivirus, integrat
 │                                                                              │
 │  ┌─────────────────┐   ┌──────────────────┐   ┌──────────────────────────┐  │
 │  │  Sanctum Driver │   │  Owlyshield      │   │  MBRFilter               │  │
-│  │  (.sys)         │   │  Minifilter(.sys) │   │  (.sys)                  │  │
+│  │  (.sys)         │   │  Minifilter(.sys)│   │  (.sys)                  │  │
 │  │                 │   │                  │   │                          │  │
 │  │  Alt Syscalls   │   │  File I/O Track  │   │  Sector 0 Protection     │  │
-│  │  (Win 11 only)  │   │  IRP Monitoring  │   │  Bootkit Prevention      │  │
+│  │  (Win 11 based) │   │  IRP Monitoring  │   │  Bootkit Prevention      │  │
 │  └─────────────────┘   └──────────────────┘   └──────────────────────────┘  │
 │                                                                              │
 │  ┌─────────────────┐   ┌──────────────────┐   ┌──────────────────────────┐  │
