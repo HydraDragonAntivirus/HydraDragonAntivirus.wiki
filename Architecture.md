@@ -15,7 +15,7 @@ HydraDragonAntivirus is designed as a multi-layered security antivirus, integrat
 │          │                     │                       │                     │
 │  ┌───────▼─────────────────────▼───────────────────────▼──────────────────┐  │
 │  │                     Named Pipe IPC Layer                               │  │
-│  │  HydraDragonAV | hydradragon_to_owlyshield | HydraHipEvent | etc.     │  │
+│  │  HydraDragonAV | hydradragon_to_owlyshield | HydraHipEvent | etc.      │  │
 │  └───────┬─────────────────────┬───────────────────────┬──────────────────┘  │
 │          │                     │                       │                     │
 │  ┌───────▼─────────┐   ┌──────▼───────────┐   ┌───────▼──────────────────┐  │
