@@ -1,4 +1,4 @@
-# Protection Mechanisms
+﻿# Protection Mechanisms
 
 HydraDragonAntivirus employs several low-level protection mechanisms to safeguard the system and itself from tampering.
 
@@ -29,14 +29,21 @@ The antivirus integrates **HyperDbg** for hypervisor-based protection and debugg
 **Owlyshield** uses a file system minifilter driver to track all file-related activities in real-time.
 - **Activity Monitoring**: Provides the telemetry data needed for the behavioral analysis and novelty detection engines.
 
-## 6. Process Protection
+
+## 6. Ransomware Recovery Limitation
+Current ransomware protection focuses on detection, blocking, process termination, quarantine, registry rollback, and telemetry. It does not currently provide an automatic file restore fallback after ransomware modifies or encrypts files.
+
+Shadow Copy based file rollback is planned, but it should not be treated as available protection today. Registry rollback already exists for supported ransomware-related persistence or configuration changes; this is separate from file content restoration. Users should keep independent backups and restore points.
+
+## 7. Process Protection
 The antivirus framework is designed to be resilient against process-level attacks.
 - **User-Mode Hooking**: Injected DLLs provide an additional layer of process monitoring and intervention.
 - **Controller Interaction**: A service component interacts with the injected DLLs for real-time control.
-## 7. Hardened Rule Communication & Zero-Trust Identity
+## 8. Hardened Rule Communication & Zero-Trust Identity
 HydraDragon uses a **Zero-Disk Rule Architecture** to prevent post-infection tampering and path-based attacks (For Kernel):
 
 - **Memory-Resident Rules**: To eliminate vulnerabilities associated with hardcoded disk paths (Directory Squatting, TOCTOU), drivers no longer read rule files from disk.
 - **Exemptions**: Debugger components (**HyperDbg** and **RedDbg**) are exempt from this requirement to ensure they can be started normally by analysts for system debugging and research.
 - **Cryptographic Identity Verification**: Drivers verify the runner's identity using standard Windows PPL checks (Protected Process Light with Antimalware signer). This eliminates reliance on brittle absolute paths and ensures that even an Administrator cannot easily spoof the identity of the trusted security runner.
 - **Early-Boot Sabotage**: This model specifically addresses the risk where **early-launched malware** attempts to delete or "neutralize" the AV files on disk before the service starts. While memory-resident rules protect against configuration poisoning, the system relies on **ELAM** and **PPL** to prevent the deletion of the AV binaries themselves during the critical boot window.
+
