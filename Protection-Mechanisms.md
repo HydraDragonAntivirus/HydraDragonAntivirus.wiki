@@ -1,4 +1,4 @@
-﻿# Protection Mechanisms
+# Protection Mechanisms
 
 HydraDragonAntivirus employs several low-level protection mechanisms to safeguard the system and itself from tampering.
 
@@ -28,7 +28,6 @@ The antivirus integrates **HyperDbg** for hypervisor-based protection and debugg
 ## 5. File System Minifilter
 **Owlyshield** uses a file system minifilter driver to track all file-related activities in real-time.
 - **Activity Monitoring**: Provides the telemetry data needed for the behavioral analysis and novelty detection engines.
-
 
 ## 6. Ransomware Recovery Limitation
 Current ransomware protection focuses on detection, blocking, process termination, quarantine, registry rollback, and telemetry. It does not currently provide an automatic file restore fallback after ransomware modifies or encrypts files.

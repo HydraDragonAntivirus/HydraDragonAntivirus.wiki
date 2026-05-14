@@ -1,4 +1,4 @@
-﻿# Future Roadmap
+# Future Roadmap
 
 HydraDragon is an evolving project with several planned improvements.
 
@@ -8,7 +8,6 @@ HydraDragon is an evolving project with several planned improvements.
 
 ## Detection Improvements
 - **Improved AI Models**: Training on even larger datasets, including more diverse Linux and macOS samples.
-
 
 ## Recovery & Rollback
 - **Shadow Copy File Rollback**: Planned recovery workflow for restoring files after ransomware activity when usable Windows Shadow Copies are available.
