@@ -117,8 +117,8 @@ The `hydradragon/antivirus_scripts/antivirus.py` script acts as the central anal
 
 1. **File/Process Event**: Captured by a kernel driver (Sanctum/Owlyshield minifilter) or the Python RTP.
 2. **Notification**: Sent via Named Pipe to the main AV engine (`antivirus.py`).
-3. **Analysis**: 
-    - **Static**: ClamAV signatures, YARA rules, PE feature extraction, ML prediction.
+3. **Analysis**:
+    - **Static**: ClamAV signatures, YARA rules, Xvirus AI detection, PE feature extraction, ML prediction.
     - **Behavioral**: Owlyshield behavior engine evaluates against YAML rules, checks entropy, API patterns, and attack stages.
     - **Deep Analysis**: If suspected to be packed/obfuscated, the file is sent to the appropriate analysis tool (e.g., UPX, de4dot, PyInstaller extractor, Ghidra).
 4. **Cloud Correlation** (Optional): OpenEDR relays telemetry to Valkyrie cloud for additional analysis. Cloud results are **never trusted blindly** — local behavioral alerts always take precedence.
@@ -179,10 +179,136 @@ The Firewall operates independently but can be configured to block malicious bea
 | Scan engine timeout | Bounded thread pool prevents cascading failures |
 | Quarantine full | Logs warning, oldest entries pruned if `prune_old_logs` enabled |
 
+## Detection Engine Evolution Timeline
+
+HydraDragonAntivirus has evolved through multiple phases, continuously adding new detection capabilities:
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                    DETECTION ENGINE TIMELINE                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+Phase 1: Foundation (Early Development)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+├─ ClamAV Integration
+│  └─ Signature-based detection with daily updates
+│
+├─ YARA Rules
+│  └─ Custom pattern matching for malware families
+│
+└─ Python Core Engine
+   └─ Orchestration and file analysis
+
+Phase 2: Machine Learning (Mid Development)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+├─ XGBoost Models
+│  ├─ PE file classification
+│  └─ JavaScript malware detection
+│
+├─ Owlyshield Novelty Detection
+│  └─ Autoencoder-based behavioral anomaly detection
+│
+└─ Enhanced YARA-X
+   └─ Upgraded to YARA-X for better performance
+
+Phase 3: Behavioral & EDR (Advanced Development)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+├─ Owlyshield Behavioral Engine
+│  ├─ YAML-based behavior rules
+│  ├─ Process tree monitoring
+│  └─ Ransomware-specific detection
+│
+├─ Sanctum Driver
+│  ├─ Alt Syscall monitoring (Windows 11)
+│  └─ Kernel-level protection
+│
+├─ OpenEDR Integration
+│  └─ Cloud telemetry and Valkyrie correlation
+│
+└─ MBRFilter
+   └─ Boot sector protection
+
+Phase 4: AI Enhancement (Current - 2026)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+├─ Xvirus SDK Integration ⭐ NEW
+│  ├─ Deep learning-based detection
+│  ├─ ONNX Runtime AI models
+│  ├─ Malware confidence scoring (0.0-1.0)
+│  └─ Hybrid signatures + neural networks
+│
+├─ C++ Native Engine (HydraDragonAV.exe)
+│  ├─ Direct ClamAV integration
+│  ├─ Embedded YARA engine
+│  ├─ Xvirus SDK integration
+│  └─ Named Pipe IPC for Python core
+│
+└─ Multi-Engine Correlation
+   └─ Unified verdict from all engines
+
+Phase 5: Future Roadmap
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+├─ Enhanced Xvirus Integration
+│  ├─ Cloud reputation lookups
+│  └─ Custom model training
+│
+├─ Advanced Behavioral Analysis
+│  ├─ Graph-based attack pattern detection
+│  └─ Memory forensics integration
+│
+└─ Threat Intelligence
+   ├─ MITRE ATT&CK mapping
+   └─ IOC correlation
+```
+
+### Current Detection Stack (2026)
+
+| Layer | Engine | Technology | Status |
+|-------|--------|------------|--------|
+| **Signature** | ClamAV | Pattern matching | ✅ Active |
+| **Pattern** | YARA-X | Rule-based detection | ✅ Active |
+| **AI/ML** | Xvirus SDK | Deep learning + signatures | ✅ Active |
+| **AI/ML** | XGBoost | Gradient boosting | ✅ Active |
+| **Behavioral** | Owlyshield | Novelty detection + rules | ✅ Active |
+| **EDR** | Sanctum | Syscall monitoring | ✅ Active |
+| **EDR** | OpenEDR | Cloud telemetry | ✅ Active |
+| **Static** | DIE | Packer/compiler detection | ✅ Active |
+| **Forensics** | Hayabusa | Sigma rule analysis | ✅ Active |
+| **Network** | Firewall | DPI + blocklists | ✅ Active |
+
+### Xvirus Integration Highlights
+
+The Xvirus SDK represents a significant advancement in HydraDragon's detection capabilities:
+
+- **Native C++ Integration**: Directly embedded in [`HydraDragonAV.exe`](../HydraDragonAV/HydraDragonAV/HydraDragonAV.cpp) for maximum performance
+- **AI-Powered**: Uses ONNX Runtime to execute deep learning models trained on millions of samples
+- **Confidence Scoring**: Provides malware probability scores (0.0-1.0) for better decision-making
+- **Hybrid Approach**: Combines traditional signatures with neural network analysis
+- **Automatic Updates**: Self-updating database and models without manual intervention
+- **Low False Positives**: Trained to minimize false alarms while maintaining high detection rates
+
+### Multi-Engine Synergy
+
+The combination of multiple engines provides:
+
+1. **Redundancy**: If one engine fails or is bypassed, others continue protection
+2. **Complementary Detection**: Each engine excels at different threat types
+3. **Confidence Aggregation**: Multiple detections increase verdict confidence
+4. **Zero-Day Coverage**: AI engines (Xvirus, XGBoost) detect unknown threats
+5. **Behavioral Context**: Owlyshield adds runtime behavior analysis
+
 ## Hardened Rule Delivery Model
 
 HydraDragon uses a **Zero-Disk Rule Architecture** to prevent post-infection tampering and path-based attacks (For Kernel):
 
  1. **Zero Disk Dependency**: Kernel drivers no longer read configuration or exclusion rules from hardcoded disk paths (e.g., `C:\Program Files\HydraDragonAntivirus\hydradragon`). This eliminates **Directory Squatting** and **TOCTOU (Time-of-Check to Time-of-Use)** vulnerabilities where an attacker could replace or "poison" rule files before the driver initializes.
  2. **Early-Boot Resilience**: By moving rules from disk to memory, we mitigate attacks where **early-launched malware** attempts to delete or replace rule files before the AV service starts. However, in a "Post-Infection" scenario where malware has already achieved persistence, it may attempt to delete the AV binaries themselves. To defend against this, HydraDragon relies on **ELAM (Early Launch Anti-Malware)** and **PPL (Protected Process Lite)** to ensure the antivirus core initializes and protects itself before third-party malicious code can execute.
+
+## See Also
+
+- [`Detection-Engines.md`](Detection-Engines.md) - Detailed engine comparison
+- [`Xvirus-Integration.md`](Xvirus-Integration.md) - Xvirus SDK integration guide
+- [`ClamAV-Integration.md`](ClamAV-Integration.md) - ClamAV setup and usage
+- [`YARA-X-Usage.md`](YARA-X-Usage.md) - YARA rule management
+- [`AI-ML-Models.md`](AI-ML-Models.md) - Machine learning models
+- [`Behavioral-Engine-HIPS.md`](Behavioral-Engine-HIPS.md) - Behavioral analysis
 

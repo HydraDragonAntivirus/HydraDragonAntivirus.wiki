@@ -117,7 +117,8 @@ Typical cache hit rates during real-time protection:
 | < 10 MB | Full scan (all engines) |
 | 10–100 MB | Hash check first, scan only if unknown |
 | 100 MB – 1 GB | Header analysis + YARA only (skip ML) |
-| > 1 GB | Skip deep analysis, hash-only monitoring |
+| > 1 GB to 2 GB | Skip deep analysis, hash-only monitoring |
+| > 2 GB | Not scanned; skipped by the scanner |
 
 ### Timeout Configuration
 

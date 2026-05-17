@@ -123,6 +123,8 @@ The entire suite is managed by a **Unified Launcher Orchestrator** (`HydraDragon
 
 - [[Troubleshooting]]: Common issues and FAQ.
 
+- [[Known-Limitations]]: Current scanner and deployment limitations.
+
 - [[Uninstallation]]: Complete removal guide for drivers and services.
 
 - [[Glossary]]: Technical terms and abbreviations.
