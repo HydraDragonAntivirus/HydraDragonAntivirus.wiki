@@ -1,4 +1,4 @@
-# Uninstallation Guide
+﻿# Uninstallation Guide
 
 Due to the deep integration of kernel-level drivers and security services, standard Windows uninstallation is not always sufficient for a complete cleanup. Follow these steps to fully remove HydraDragon Antivirus from your system.
 
@@ -9,6 +9,7 @@ Due to the deep integration of kernel-level drivers and security services, stand
    - Stop and **DELETE** all system services (edrsvc, hydradragon, etc.).
    - **DISABLE Windows Test Signing mode** (`bcdedit /set testsigning off`).
    - Remove driver registrations and INF store entries.
+   - Remove HydraDragon Firewall rules, Windows proxy settings, and the `HydraDragon Firewall CA` certificate from Windows certificate stores when present.
 4. **Accept the warning**: The uninstaller will notify you that a full cleanup requires a reboot into Safe Mode.
 
 ## 2. Safe Mode Reboot (CRITICAL)

@@ -1,4 +1,4 @@
-# Configuration Reference
+﻿# Configuration Reference
 
 Complete reference for all configuration files and parameters in HydraDragonAntivirus.
 
@@ -50,6 +50,8 @@ Complete reference for all configuration files and parameters in HydraDragonAnti
 | `tls_proxy.enforce_proxy_routing` | `bool` | `true` | Force all TLS traffic through the proxy. |
 | `tls_proxy.proxy_process_allowlist` | `string[]` | *(see below)* | Processes exempt from TLS interception. |
 | `tls_proxy.auto_start_backend` | `bool` | `true` | Automatically start the mitmproxy backend. |
+
+> **Certificate note:** When TLS inspection is enabled with certificate installation consent, the firewall generates and installs a local `HydraDragon Firewall CA` certificate into the Windows trust store so HTTPS DPI can work. The uninstaller removes this CA, related Firefox certificate policy, and the generated CA files on a best-effort basis.
 
 ### Default `app_decisions`
 
@@ -242,3 +244,4 @@ win_verify_trust_path: "WinVerifyTrust.yaml"
 | `HKLM\SYSTEM\CurrentControlSet\Services\sanctum_driver` | Sanctum driver configuration. |
 | `HKLM\SYSTEM\CurrentControlSet\Services\MBRFilter` | MBRFilter driver status. |
 | `HKLM\SYSTEM\CurrentControlSet\Services\owlyshield_minifilter` | Owlyshield minifilter configuration. |
+
