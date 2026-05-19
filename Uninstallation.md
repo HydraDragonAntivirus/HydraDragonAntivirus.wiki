@@ -14,7 +14,7 @@ Due to the deep integration of kernel-level drivers and security services, stand
 
 ## 2. Safe Mode Reboot (CRITICAL)
 Kernel drivers (`.sys` files) and library DLLs are often locked by Windows and cannot be deleted while the OS is running normally. This includes:
-- **OwlyshieldRansomFilter**, **MBRFilter**, **SimplePYASProtection**
+- **OwlyshieldRansomFilter**, **MBRFilter****
 - **RedDbg**, **HyperDbg**, **Sanctum**, **edrdrv** (OpenEDR)
 
 1. Restart your computer.

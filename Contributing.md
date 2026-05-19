@@ -135,7 +135,6 @@ HydraDragonAntivirus/
 ├── HydraDragonFirewall/        # Rust firewall source
 ├── OpenEDR/                    # C++ EDR (Comodo fork)
 ├── MBRFilter/                  # C disk filter driver
-├── SimplePYASProtection/       # C self-protection driver
 ├── TinyAntivirus/              # Polymorphic virus scanner
 └── .github/workflows/          # CI/CD pipelines
 ```

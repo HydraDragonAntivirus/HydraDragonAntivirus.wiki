@@ -118,6 +118,6 @@ This prevents malware from impersonating HydraDragon components by connecting to
 ## Network Security Considerations
 
 - The JSON-RPC interface listens on `localhost:3030` — ensure no port forwarding or firewall rules expose this externally.
-- TLS proxy (mitmproxy) runs on `127.0.0.1:8877` — same restriction applies.
-- `enforce_proxy_routing: true` ensures all TLS traffic is inspected.
-- Review `proxy_process_allowlist` to ensure no malicious processes are exempt.
+- The embedded TLS proxy (`http-mitm-proxy`) listens on `127.0.0.1:8877` by default — same restriction applies.
+- `block_quic_udp_443: true` keeps browsers on the inspectable TCP path while transparent TLS proxy mode is active.
+- Review `tls_proxy.bypass_hosts` so malicious domains are not trusted without TLS interception.

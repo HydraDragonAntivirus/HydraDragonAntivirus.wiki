@@ -158,7 +158,7 @@ The Firewall operates independently but can be configured to block malicious bea
 |---|---|---|
 | Packet Capture | WinDivert (kernel) | Low-level packet interception |
 | Filtering | Firewall Engine (Rust) | Rule matching, DPI, entropy analysis |
-| TLS Inspection | mitmproxy (local) | Decrypt HTTPS for content analysis |
+| TLS Inspection | Embedded `http-mitm-proxy` | Decrypt HTTPS for content analysis |
 | Alerting | HydraHipEvent pipe | HIPS prompts for user decisions |
 | Blocklists | Website signatures | Domain/URL-based blocking |
 
@@ -311,4 +311,3 @@ HydraDragon uses a **Zero-Disk Rule Architecture** to prevent post-infection tam
 - [`YARA-X-Usage.md`](YARA-X-Usage.md) - YARA rule management
 - [`AI-ML-Models.md`](AI-ML-Models.md) - Machine learning models
 - [`Behavioral-Engine-HIPS.md`](Behavioral-Engine-HIPS.md) - Behavioral analysis
-

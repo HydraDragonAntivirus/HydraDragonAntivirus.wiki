@@ -43,15 +43,17 @@ Complete reference for all configuration files and parameters in HydraDragonAnti
 | Parameter | Type | Default | Description |
 |---|---|---|---|
 | `tls_proxy.mode` | `string` | `"tls_proxy"` | TLS interception mode. |
-| `tls_proxy.backend` | `string` | `"mitmproxy_rs_local"` | Backend engine for TLS interception. |
 | `tls_proxy.listen_host` | `string` | `"127.0.0.1"` | Address the TLS proxy listens on. |
 | `tls_proxy.listen_port` | `int` | `8877` | Port the TLS proxy listens on. |
 | `tls_proxy.block_quic_udp_443` | `bool` | `true` | Block QUIC (UDP/443) to force traffic through the TLS proxy. |
-| `tls_proxy.enforce_proxy_routing` | `bool` | `true` | Force all TLS traffic through the proxy. |
-| `tls_proxy.proxy_process_allowlist` | `string[]` | *(see below)* | Processes exempt from TLS interception. |
-| `tls_proxy.auto_start_backend` | `bool` | `true` | Automatically start the mitmproxy backend. |
+| `tls_proxy.auto_start` | `bool` | `true` | Automatically start the embedded `http-mitm-proxy` backend. |
+| `tls_proxy.bypass_hosts` | `string[]` | `[]` | Hosts/domains trusted without TLS interception. |
+| `tls_proxy.cert_install_consent` | `bool` | `true` | Allow automatic installation of the local firewall CA certificate. |
+| `tls_proxy.handshake_timeout_ms` | `int` | `5000` | TLS ClientHello/SNI wait timeout for transparent interception. |
+| `tls_proxy.request_timeout_secs` | `int` | `30` | Request body read timeout. |
+| `tls_proxy.response_timeout_secs` | `int` | `30` | Response body read timeout. |
 
-> **Certificate note:** When TLS inspection is enabled with certificate installation consent, the firewall generates and installs a local `HydraDragon Firewall CA` certificate into the Windows trust store so HTTPS DPI can work. The uninstaller removes this CA, related Firefox certificate policy, and the generated CA files on a best-effort basis.
+> **Certificate note:** When TLS inspection is enabled with certificate installation consent, the firewall generates and installs a local `HydraDragon Firewall CA` certificate into the Windows trust store and Firefox policy so HTTPS DPI can work. The firewall GUI also provides manual Add Certificate and Remove Certificate actions. The uninstaller removes this CA, related Firefox certificate policy, generated CA files, firewall rules, and HydraDragon-owned Windows proxy settings on a best-effort basis.
 
 ### Default `app_decisions`
 

@@ -134,10 +134,6 @@ Open **Developer Command Prompt for VS 2022**:
 cd MBRFilter
 msbuild MBRFilter.sln /p:Configuration=Release /p:Platform=x64
 
-:: PYAS Protection
-cd SimplePYASProtection
-msbuild SimplePYASProtection.sln /p:Configuration=Release /p:Platform=x64
-
 :: OpenEDR
 cd OpenEDR/edrav2
 cmake -B build -G "Visual Studio 17 2022" -A x64

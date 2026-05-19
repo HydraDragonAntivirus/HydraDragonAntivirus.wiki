@@ -12,7 +12,7 @@ Because HydraDragon runs many intensive engines simultaneously, optimization is 
 | Sanctum um_engine | ~50 MB | Low-Medium | Syscall monitoring overhead |
 | Firewall Engine | ~100 MB | Medium | DPI and rule matching |
 | Python AV Engine | ~500 MB | High (during scans) | ML models + analysis tools |
-| TLS Proxy (mitmproxy) | ~100 MB | Low-Medium | Active during HTTPS inspection |
+| TLS Proxy (`http-mitm-proxy`) | ~100 MB | Low-Medium | Active during HTTPS inspection |
 | **Total (idle, no Ghidra)** | **~4 GB** | — | Varies by workload |
 | **Total (with Ghidra ×2)** | **~6 GB** | — | 2 parallel Ghidra instances |
 
@@ -106,7 +106,7 @@ Typical cache hit rates during real-time protection:
 | PE feature extraction | Medium | PE feature cache |
 | Ghidra analysis | Very High | Only triggered for suspected packed files |
 | Entropy calculation | Low-Medium | Computed in minifilter IRP callback |
-| TLS interception | Medium | `proxy_process_allowlist` skips safe apps |
+| TLS interception | Medium | `tls_proxy.bypass_hosts` can skip trusted hosts |
 
 ## Large File Scanning
 
@@ -159,7 +159,7 @@ Prevent unbounded log growth:
 ### TLS Proxy Optimization
 
 - `block_quic_udp_443: true` forces traffic through the inspectable TCP path.
-- `proxy_process_allowlist` exempts safe system processes from TLS interception.
+- Use `tls_proxy.bypass_hosts` for hosts that should be trusted without TLS interception.
 - Reduce `max_visible_http_events` if the GUI becomes slow.
 
 ## Benchmarking
@@ -184,6 +184,6 @@ Get-Process -Name "owlyshield*","hydradragon*","python" | Select-Object Name, CP
 - [ ] `save_all_logs: false` unless actively investigating.
 - [ ] `log_full_bodies: false` unless inspecting HTTP payloads.
 - [ ] Exclude AV installation directory from self-scanning.
-- [ ] Use `proxy_process_allowlist` to skip trusted system processes.
+- [ ] Keep `tls_proxy.bypass_hosts` small and review trusted bypass entries.
 - [ ] Set reasonable `max_visible_logs` and `max_visible_http_events` values.
 - [ ] Enable hash/PE/DIE caches (enabled by default).

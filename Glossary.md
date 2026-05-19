@@ -81,7 +81,7 @@ Technical terms, abbreviations, and concepts used throughout HydraDragonAntiviru
 | **MBR** | Master Boot Record — the first sector of a disk containing the bootloader. Protected by MBRFilter. |
 | **MBRFilter** | Kernel disk filter driver that blocks unauthorized writes to Sector 0 (MBR) on all attached disks. |
 | **Minifilter** | A Windows file system filter driver that intercepts file I/O operations. Owlyshield uses a minifilter for real-time file activity tracking. |
-| **mitmproxy** | TLS interception proxy used by the Firewall for HTTPS deep packet inspection. Runs locally on `127.0.0.1:8877`. |
+| **http-mitm-proxy** | Embedded Rust TLS interception proxy used by the Firewall for HTTPS deep packet inspection. It listens locally on `127.0.0.1:8877` by default and does not require Windows system proxy settings. |
 
 ## N
 
