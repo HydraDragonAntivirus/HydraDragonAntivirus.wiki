@@ -39,6 +39,19 @@ HydraDragonAntivirus is a complex, multi-component security framework intended s
 
 > **Tip:** The release installer is built with Inno Setup. You can extract compiled binaries without running the installer using `innounp` or `innoextract`.
 
+## Installer Options
+
+The release installer behavior is controlled by `installer.iss` in the main repository.
+
+During setup, the wizard includes an optional **Verbose logging mode** checkbox. It is **off by default**.
+
+When selected, the installer enables deeper diagnostics by setting:
+
+- Owlyshield registry value `HKLM\Software\Owlyshield\VERBOSE_LOGGING=1`.
+- Firewall setting `save_all_logs=true` in the installed firewall settings JSON.
+
+Leave this option unchecked for normal installs. Enable it only for debugging, malware lab investigations, or support captures because it can greatly increase log volume and disk usage.
+
 
 
 ## Installation Steps

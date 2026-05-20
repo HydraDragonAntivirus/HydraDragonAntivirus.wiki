@@ -146,6 +146,14 @@ Select-String -Path antivirusconsolestdout.log -Pattern "IGNORED bypass due to b
 | `save_all_logs` | `false` | Persist all logs to disk |
 | `log_full_bodies` | `false` | Log full HTTP bodies (high disk) |
 
+### Installer Verbose Logging Mode
+
+The Inno Setup installer script `installer.iss` adds a **Verbose logging mode** checkbox. It is unchecked by default.
+
+When enabled during installation, it sets firewall `save_all_logs=true` and Owlyshield `HKLM\Software\Owlyshield\VERBOSE_LOGGING=1`. This is intended for debugging and forensic capture sessions, not routine endpoint use.
+
+Disable it for normal installs to avoid excessive event volume and disk growth.
+
 ### Disk Space Warning
 
 > **⚠️ Logs can grow very large** during intensive malware analysis sessions. The combination of ClamAV databases, YARA rules, behavioral tracking, and full HTTP body logging can consume gigabytes of disk space. Monitor disk usage and clear logs after research sessions.

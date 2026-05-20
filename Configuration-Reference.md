@@ -38,6 +38,8 @@ Complete reference for all configuration files and parameters in HydraDragonAnti
 | `max_visible_http_events` | `int` | `1000` | Maximum HTTP history entries visible in the GUI. |
 | `log_full_bodies` | `bool` | `false` | Log complete HTTP request/response bodies (warning: very high disk usage). |
 
+The Inno Setup script `installer.iss` exposes a default-off **Verbose logging mode** installer option. When selected, it changes `save_all_logs` to `true` for firewall diagnostics and enables Owlyshield verbose logging through the registry. Normal installations should keep this disabled.
+
 ### TLS Proxy
 
 | Parameter | Type | Default | Description |
@@ -245,5 +247,6 @@ win_verify_trust_path: "WinVerifyTrust.yaml"
 |---|---|
 | `HKLM\SYSTEM\CurrentControlSet\Services\sanctum_driver` | Sanctum driver configuration. |
 | `HKLM\SYSTEM\CurrentControlSet\Services\MBRFilter` | MBRFilter driver status. |
+| `HKLM\Software\Owlyshield\VERBOSE_LOGGING` | Installer-controlled Owlyshield verbose logging value. `0` by default, `1` when `installer.iss` Verbose logging mode is selected. |
 | `HKLM\SYSTEM\CurrentControlSet\Services\owlyshield_minifilter` | Owlyshield minifilter configuration. |
 
