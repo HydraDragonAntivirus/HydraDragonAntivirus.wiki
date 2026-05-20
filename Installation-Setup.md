@@ -52,6 +52,8 @@ When selected, the installer enables deeper diagnostics by setting:
 
 Leave this option unchecked for normal installs. Enable it only for debugging, malware lab investigations, or support captures because it can greatly increase log volume and disk usage.
 
+The launcher can later toggle Owlyshield verbose logging from the controller UI without reinstalling.
+
 
 
 ## Installation Steps

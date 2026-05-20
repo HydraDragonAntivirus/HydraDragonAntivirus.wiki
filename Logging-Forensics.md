@@ -152,6 +152,8 @@ The Inno Setup installer script `installer.iss` adds a **Verbose logging mode** 
 
 When enabled during installation, it sets firewall `save_all_logs=true` and Owlyshield `HKLM\Software\Owlyshield\VERBOSE_LOGGING=1`. This is intended for debugging and forensic capture sessions, not routine endpoint use.
 
+The launcher controller can change the same Owlyshield verbose logging value after installation. If Owlyshield is already running, the launcher restarts it so the registry-backed logging mode is picked up.
+
 Disable it for normal installs to avoid excessive event volume and disk growth.
 
 ### Disk Space Warning
