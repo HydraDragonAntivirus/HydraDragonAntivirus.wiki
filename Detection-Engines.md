@@ -62,9 +62,9 @@ HydraDragonAntivirus combines multiple scanning technologies to achieve a balanc
 | Engine | Type | Speed | False Positives | Offline | Scoring |
 |--------|------|-------|-----------------|---------|---------|
 | **ClamAV** | Signatures | Fast | Very Low | Yes | No |
+| **Zillya AVEngine** | Signatures + Heuristics | Fast | Low | Yes | No |
 | **YARA-X** | Pattern Rules | Very Fast | Low-Medium | Yes | No |
 | **Xvirus** | AI/ML + Signatures | Fast | Low-Medium | Yes* | Yes (0.0-1.0) |
-| **Zillya AVEngine** | Signatures + Heuristics | Fast | Low | Yes | No |
 | **XGBoost** | Machine Learning | Medium | Medium | Yes | Yes (probability) |
 | **Behavioral** | Heuristics | Real-time | Low | Yes | Yes (severity) |
 | **DIE** | Static Analysis | Very Fast | N/A | Yes | No |
@@ -79,19 +79,19 @@ HydraDragonAntivirus combines multiple scanning technologies to achieve a balanc
 │                    File Scan Request                        │
 └────────────────────────┬────────────────────────────────────┘
                          │
-         ┌───────────────┼───────────────┐
-         │               │               │
-    ┌────▼────┐    ┌────▼────┐    ┌────▼────┐
-    │ ClamAV  │    │ YARA-X  │    │ Xvirus  │
-    │ Scan    │    │ Scan    │    │ Scan    │
-    └────┬────┘    └────┬────┘    └────┬────┘
-         │               │               │
-         └───────────────┼───────────────┘
-                         │
-                    ┌────▼────┐
-                    │ Unified │
-                    │ Result  │
-                    └────┬────┘
+         ┌───────────────┼───────────────┬───────────────┐
+         │               │               │               │
+    ┌────▼────┐    ┌────▼────┐    ┌────▼────┐    ┌────▼────┐
+    │ ClamAV  │    │ Zillya  │    │ YARA-X  │    │ Xvirus  │
+    │ Scan    │    │ Scan    │    │ Scan    │    │ Scan    │
+    └────┬────┘    └────┬────┘    └────┬────┘    └────┬────┘
+         │               │               │               │
+         └───────────────┼───────────────┼───────────────┘
+                         │               │
+                    ┌────▼───────────────▼────┐
+                    │   Unified Result        │
+                    │   (Multi-Engine Vote)   │
+                    └────┬────────────────────┘
                          │
          ┌───────────────┼───────────────┐
          │               │               │
@@ -108,6 +108,31 @@ HydraDragonAntivirus combines multiple scanning technologies to achieve a balanc
 3. **Confidence Scoring**: Multiple detections increase confidence in the verdict.
 4. **Specialized Detection**: Each engine excels at different threat categories.
 5. **Zero-Day Protection**: AI/ML engines (Xvirus, XGBoost) can detect unknown threats.
+6. **Complementary Coverage**: Signature engines (ClamAV, Zillya) + AI engines (Xvirus, XGBoost) + Behavioral (Owlyshield).
+
+## GitHub Issue Integration
+
+All detection engines support GitHub issue reporting for quality improvement:
+
+### Issue Templates
+
+- **False Positive Reports**: Report clean files incorrectly flagged
+  - Components: ClamAV, Zillya, Xvirus, YARA-X, and all other engines
+  - Template: `.github/ISSUE_TEMPLATE/false_positive_report.md`
+
+- **False Negative Reports**: Report malware that bypassed detection
+  - Components: All engines including Zillya and Xvirus
+  - Template: `.github/ISSUE_TEMPLATE/false_negative_report.md`
+
+- **Human Analysis Requests**: Request manual review of uncertain files
+  - Template: `.github/ISSUE_TEMPLATE/human_analysis_request.md`
+
+### Automated Detection Issues
+
+The Zillya engine includes automated GitHub Actions integration:
+- Workflow: `.github/workflows/vs2022zillya.yml`
+- Automatically creates issues when detections occur during CI/CD
+- Labels: `zillya-detection`, `automated`, `needs-review`
 
 ## Engine Timeline
 
