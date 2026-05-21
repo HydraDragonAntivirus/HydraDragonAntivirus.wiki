@@ -59,6 +59,8 @@ The entire suite is managed by a **Unified Launcher Orchestrator** (`HydraDragon
 
 - [[TinyAntivirus]]: Polymorphic virus detection and disinfection engine.
 
+- [[Zillya-AVEngine]]: Rust-side minimal-mode service scanner backed by Zillya AVEngine.
+
 
 
 ### 🛡️ EDR & Protection
