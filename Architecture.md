@@ -230,13 +230,6 @@ Phase 3: Behavioral & EDR (Advanced Development)
 
 Phase 4: AI Enhancement (Current - 2026)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-├─ Zillya AVEngine SDK Integration ⭐ NEW
-│  ├─ Signature-based detection with heuristics
-│  ├─ Service-backed scanner (AVEngineService.exe)
-│  ├─ Named pipe integration (ZSDK pipe)
-│  ├─ Extensive .dat signature database
-│  └─ Minimal mode Rust integration
-│
 ├─ Xvirus SDK Integration ⭐ NEW
 │  ├─ Deep learning-based detection
 │  ├─ ONNX Runtime AI models
@@ -272,7 +265,6 @@ Phase 5: Future Roadmap
 | Layer | Engine | Technology | Status |
 |-------|--------|------------|--------|
 | **Signature** | ClamAV | Pattern matching | ✅ Active |
-| **Signature** | Zillya AVEngine | Signatures + heuristics | ✅ Active |
 | **Pattern** | YARA-X | Rule-based detection | ✅ Active |
 | **AI/ML** | Xvirus SDK | Deep learning + signatures | ✅ Active |
 | **AI/ML** | XGBoost | Gradient boosting | ✅ Active |
