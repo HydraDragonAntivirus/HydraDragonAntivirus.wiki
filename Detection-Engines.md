@@ -50,13 +50,6 @@ HydraDragonAntivirus combines multiple scanning technologies to achieve a balanc
 - **Updates**: Periodic rule updates are performed automatically.
 - **Scope**: Post-infection forensics and threat hunting.
 
-## 9. Zillya AVEngine
-- **Integration**: Service-backed AVEngine scanner queried directly from Owlyshield/Rust.
-- **Runtime**: Preferred files live under `hydradragon\Zillya`; launcher falls back to `ZillyaAVEngineSDK\bin`.
-- **Detection Method**: Signature and heuristic scanning using the Zillya `aveng` database.
-- **Minimal Mode**: Rust scans with Zillya and `HydraDragonAV.exe`, then sends `rust_service_scan_results` to Python.
-- **Deep Mode**: Python deep analysis remains separate for unpacking and decompilation-heavy workflows.
-
 ## Engine Comparison
 
 | Engine | Type | Speed | False Positives | Offline | Scoring |
@@ -64,7 +57,6 @@ HydraDragonAntivirus combines multiple scanning technologies to achieve a balanc
 | **ClamAV** | Signatures | Fast | Very Low | Yes | No |
 | **YARA-X** | Pattern Rules | Very Fast | Low-Medium | Yes | No |
 | **Xvirus** | AI/ML + Signatures | Fast | Low-Medium | Yes* | Yes (0.0-1.0) |
-| **Zillya AVEngine** | Signatures + Heuristics | Fast | Low | Yes | No |
 | **XGBoost** | Machine Learning | Medium | Medium | Yes | Yes (probability) |
 | **Behavioral** | Heuristics | Real-time | Low | Yes | Yes (severity) |
 | **DIE** | Static Analysis | Very Fast | N/A | Yes | No |
@@ -120,4 +112,3 @@ See [`Architecture.md`](Architecture.md) for the complete engine integration tim
 - [`YARA-X-Usage.md`](YARA-X-Usage.md) - YARA-X rule usage
 - [`AI-ML-Models.md`](AI-ML-Models.md) - Machine learning models
 - [`Behavioral-Engine-HIPS.md`](Behavioral-Engine-HIPS.md) - Behavioral analysis
-- [[Zillya-AVEngine]] - Zillya service scanner and minimal-mode Rust flow
