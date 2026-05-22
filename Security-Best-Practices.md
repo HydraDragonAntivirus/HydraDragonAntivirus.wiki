@@ -12,11 +12,9 @@ All kernel-mode drivers must be signed to load on Windows. HydraDragonAntivirus 
 |---|---|---|
 | Sanctum Driver | HydraDragonAntivirus | Alt Syscalls kernel driver (Win 11 only) |
 | MBRFilter | HydraDragonAntivirus | Disk filter driver (MBR protection) |
-| PYAS_Protection | HydraDragonAntivirus | Self-protection driver |
+| edrdrv | COMODO OpenEDR driver |
 | Owlyshield Minifilter | HydraDragonAntivirus | File system minifilter |
 | WinDivert | Third-party signed | Network packet filter (used by Firewall) |
-
-> **Important:** All HydraDragon drivers use the **HydraDragonAntivirus** certificate — not OpenEDR or any other certificate.
 
 ### Test Signing vs Production Signing
 
@@ -94,7 +92,7 @@ This prevents malware from impersonating HydraDragon components by connecting to
 ## Self-Protection Mechanisms
 
 ### Driver-Level Protection
-- **PYAS_Protection**: Prevents unauthorized termination of AV processes.
+- **OpenEDR Protection**: Prevents unauthorized termination of AV processes.
 - **Process Validation**: Termination requests are validated at the kernel level — only authorized processes can stop the AV.
 
 ### Anti-Tamper

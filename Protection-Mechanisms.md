@@ -10,9 +10,8 @@ The **MBRFilter** is a disk filter driver based on Microsoft's `diskperf` and `c
 - **Limitations**: May interfere with the Disk Management application during new disk initialization.
 
 ## 2. Self-Protection
-**PYAS_Protection** is a specialized driver designed for the antivirus itself.
+**OpenEDR edrdrv** is a specialized driver designed for the antivirus itself.
 - **Function**: Protects the antivirus processes from being terminated by malware.
-- **Verification**: The driver verifies the origin of termination requests, ensuring that only the user can manually close the antivirus.
 
 ## 3. Kernel-Side Interception
 **Sanctum EDR** implements "Alt Syscalls" for Windows 11.

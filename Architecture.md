@@ -5,19 +5,19 @@ HydraDragonAntivirus is designed as a multi-layered security antivirus, integrat
 ## Architecture Overview
 
 ```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│                            USER SPACE                                        │
-│                                                                              │
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                            USER SPACE                                       │
+│                                                                             │
 │  ┌─────────────────┐   ┌──────────────────┐   ┌──────────────────────────┐  │
 │  │  HydraDragon    │   │  Firewall GUI    │   │  Sanctum GUI             │  │
 │  │  Launcher (Rust)│   │  (Tauri/Rust)    │   │  (Tauri/Rust)            │  │
 │  └───────┬─────────┘   └───────┬──────────┘   └───────┬──────────────────┘  │
-│          │                     │                       │                     │
-│  ┌───────▼─────────────────────▼───────────────────────▼──────────────────┐  │
-│  │                     Named Pipe IPC Layer                               │  │
-│  │  HydraDragonAV | hydradragon_to_owlyshield | HydraHipEvent | etc.      │  │
-│  └───────┬─────────────────────┬───────────────────────┬──────────────────┘  │
-│          │                     │                       │                     │
+│          │                     │                       │                    │
+│  ┌───────▼─────────────────────▼───────────────────────▼──────────────────┐ │
+│  │                     Named Pipe IPC Layer                               │ │
+│  │  HydraDragonAV | hydradragon_to_owlyshield | HydraHipEvent | etc.      │ │
+│  └───────┬─────────────────────┬───────────────────────┬──────────────────┘ │
+│          │                     │                       │                    │
 │  ┌───────▼─────────┐   ┌──────▼───────────┐   ┌───────▼──────────────────┐  │
 │  │  antivirus.py   │   │  Owlyshield      │   │  Sanctum um_engine       │  │
 │  │  (Core Engine)  │   │  (Behavioral EDR)│   │  (Syscall Monitor)       │  │
@@ -28,20 +28,20 @@ HydraDragonAntivirus is designed as a multi-layered security antivirus, integrat
 │  │  • PE Analyzer  │   │  • Cloud Relay   │   │  • DLL Injection Monitor │  │
 │  │  • Unpackers    │   │  • Ransomware    │   │                          │  │
 │  └─────────────────┘   └──────────────────┘   └──────────────────────────┘  │
-│                                                                              │
+│                                                                             │
 │  ┌─────────────────┐   ┌──────────────────┐   ┌──────────────────────────┐  │
 │  │  Firewall       │   │  OpenEDR         │   │  TinyAntivirus           │  │
 │  │  Engine (Rust)  │   │  (C++ EDR)       │   │  (Polymorphic Scanner)   │  │
 │  │                 │   │                  │   │                          │  │
 │  │  • WinDivert    │   │  • Process Mon   │   │  • Disinfection          │  │
-│  │  • DPI          │   │  • Valkyrie Cloud│   │  • Sality detection      │
+│  │  • DPI          │   │  • Valkyrie Cloud│   │  • Sality detection      │  │ 
 │  │  • TLS Proxy    │   │  • Self-Protect  │   │  • Heuristic Detection   │  │
 │  │  • Rule Engine  │   │                  │   │                          │  │
 │  └─────────────────┘   └──────────────────┘   └──────────────────────────┘  │
-│                                                                              │
-├──────────────────────────────────────────────────────────────────────────────┤
-│                            KERNEL SPACE                                      │
-│                                                                              │
+│                                                                             │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                            KERNEL SPACE                                     │
+│                                                                             │
 │  ┌─────────────────┐   ┌──────────────────┐   ┌──────────────────────────┐  │
 │  │  Sanctum Driver │   │  Owlyshield      │   │  MBRFilter               │  │
 │  │  (.sys)         │   │  Minifilter(.sys)│   │  (.sys)                  │  │
@@ -49,15 +49,15 @@ HydraDragonAntivirus is designed as a multi-layered security antivirus, integrat
 │  │  Alt Syscalls   │   │  File I/O Track  │   │  Sector 0 Protection     │  │
 │  │  (Win 11 based) │   │  IRP Monitoring  │   │  Bootkit Prevention      │  │
 │  └─────────────────┘   └──────────────────┘   └──────────────────────────┘  │
-│                                                                              │
+│                                                                             │
 │  ┌─────────────────┐   ┌──────────────────┐   ┌──────────────────────────┐  │
-│  │  PYAS_Protection│   │  WinDivert       │   │  HyperDbg (Optional)     │  │
+│  │  edrdrv         │   │  WinDivert       │   │  HyperDbg (Optional)     │  │
 │  │  (.sys)         │   │  (Network Filter)│   │  Hypervisor Debugging    │  │
 │  │                 │   │                  │   │                          │  │
-│  │  AV Self-Defense│   │  Packet Capture  │   │  VMM-Level Monitoring    │  │
+│  │  EDR Telemetry  │   │  Packet Capture  │   │     VMM-Level Monitoring │  │
 │  └─────────────────┘   └──────────────────┘   └──────────────────────────┘  │
-│                                                                              │
-└──────────────────────────────────────────────────────────────────────────────┘
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ## Core Hub: `HydraDragonLauncher`
@@ -84,7 +84,7 @@ The `hydradragon/antivirus_scripts/antivirus.py` script acts as the central anal
 ### 2. Kernel-Mode Layer (Drivers)
 - **Sanctum Driver**: Implements "Alt Syscalls" for Windows 11 to intercept and monitor system calls from the kernel.
 - **MBRFilter**: A disk filter driver protecting Sector 0 (MBR) from unauthorized writes.
-- **PYAS_Protection**: Driver for self-protection of the antivirus processes.
+- **edrdrv**: Driver for OpenEDR kernel telemetry.
 - **Owlyshield Minifilter**: File system minifilter for tracking file activity (IRP operations).
 - **WinDivert**: Used by the Firewall for low-level packet filtering.
 
