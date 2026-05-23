@@ -118,7 +118,7 @@ The `hydradragon/antivirus_scripts/antivirus.py` script acts as the central anal
 1. **File/Process Event**: Captured by a kernel driver (Sanctum/Owlyshield minifilter) or the Python RTP.
 2. **Notification**: Sent via Named Pipe to the main AV engine (`antivirus.py`).
 3. **Analysis**:
-    - **Static**: ClamAV signatures, YARA rules, Xvirus AI detection, PE feature extraction, ML prediction.
+    - **Static**: ClamAV signatures, YARA rules, PE feature extraction, ML prediction.
     - **Behavioral**: Owlyshield behavior engine evaluates against YAML rules, checks entropy, API patterns, and attack stages.
     - **Deep Analysis**: If suspected to be packed/obfuscated, the file is sent to the appropriate analysis tool (e.g., UPX, de4dot, PyInstaller extractor, Ghidra).
 4. **Cloud Correlation** (Optional): OpenEDR relays telemetry to Valkyrie cloud for additional analysis. Cloud results are **never trusted blindly** — local behavioral alerts always take precedence.
@@ -230,16 +230,9 @@ Phase 3: Behavioral & EDR (Advanced Development)
 
 Phase 4: AI Enhancement (Current - 2026)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-├─ Xvirus SDK Integration ⭐ NEW
-│  ├─ Deep learning-based detection
-│  ├─ ONNX Runtime AI models
-│  ├─ Malware confidence scoring (0.0-1.0)
-│  └─ Hybrid signatures + neural networks
-│
 ├─ C++ Native Engine (HydraDragonAV.exe)
 │  ├─ Direct ClamAV integration
 │  ├─ Embedded YARA engine
-│  ├─ Xvirus SDK integration
 │  └─ Named Pipe IPC for Python core
 │
 └─ Multi-Engine Correlation
@@ -247,10 +240,6 @@ Phase 4: AI Enhancement (Current - 2026)
 
 Phase 5: Future Roadmap
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-├─ Enhanced Xvirus Integration
-│  ├─ Cloud reputation lookups
-│  └─ Custom model training
-│
 ├─ Advanced Behavioral Analysis
 │  ├─ Graph-based attack pattern detection
 │  └─ Memory forensics integration
@@ -266,7 +255,6 @@ Phase 5: Future Roadmap
 |-------|--------|------------|--------|
 | **Signature** | ClamAV | Pattern matching | ✅ Active |
 | **Pattern** | YARA-X | Rule-based detection | ✅ Active |
-| **AI/ML** | Xvirus SDK | Deep learning + signatures | ✅ Active |
 | **AI/ML** | XGBoost | Gradient boosting | ✅ Active |
 | **Behavioral** | Owlyshield | Novelty detection + rules | ✅ Active |
 | **EDR** | Sanctum | Syscall monitoring | ✅ Active |
@@ -275,17 +263,6 @@ Phase 5: Future Roadmap
 | **Forensics** | Hayabusa | Sigma rule analysis | ✅ Active |
 | **Network** | Firewall | DPI + blocklists | ✅ Active |
 
-### Xvirus Integration Highlights
-
-The Xvirus SDK represents a significant advancement in HydraDragon's detection capabilities:
-
-- **Native C++ Integration**: Directly embedded in [`HydraDragonAV.exe`](../HydraDragonAV/HydraDragonAV/HydraDragonAV.cpp) for maximum performance
-- **AI-Powered**: Uses ONNX Runtime to execute deep learning models trained on millions of samples
-- **Confidence Scoring**: Provides malware probability scores (0.0-1.0) for better decision-making
-- **Hybrid Approach**: Combines traditional signatures with neural network analysis
-- **Automatic Updates**: Self-updating database and models without manual intervention
-- **Low False Positives**: Trained to minimize false alarms while maintaining high detection rates
-
 ### Multi-Engine Synergy
 
 The combination of multiple engines provides:
@@ -293,7 +270,7 @@ The combination of multiple engines provides:
 1. **Redundancy**: If one engine fails or is bypassed, others continue protection
 2. **Complementary Detection**: Each engine excels at different threat types
 3. **Confidence Aggregation**: Multiple detections increase verdict confidence
-4. **Zero-Day Coverage**: AI engines (Xvirus, XGBoost) detect unknown threats
+4. **Zero-Day Coverage**: AI engines (XGBoost) detect unknown threats
 5. **Behavioral Context**: Owlyshield adds runtime behavior analysis
 
 ## Hardened Rule Delivery Model
@@ -306,7 +283,6 @@ HydraDragon uses a **Zero-Disk Rule Architecture** to prevent post-infection tam
 ## See Also
 
 - [`Detection-Engines.md`](Detection-Engines.md) - Detailed engine comparison
-- [`Xvirus-Integration.md`](Xvirus-Integration.md) - Xvirus SDK integration guide
 - [`ClamAV-Integration.md`](ClamAV-Integration.md) - ClamAV setup and usage
 - [`YARA-X-Usage.md`](YARA-X-Usage.md) - YARA rule management
 - [`AI-ML-Models.md`](AI-ML-Models.md) - Machine learning models
