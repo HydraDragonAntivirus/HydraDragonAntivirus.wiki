@@ -57,6 +57,8 @@ The entire suite is managed by a **Unified Launcher Orchestrator** (`HydraDragon
 
 - [[Behavioral-Engine-HIPS]]: Dynamic monitoring, YAML rules, and HIPS alerts.
 
+- [[MITRE-ATTACK]]: ATT&CK timeline, evidence chains, correlation graph, and coverage reporting.
+
 - [[TinyAntivirus]]: Polymorphic virus detection and disinfection engine.
 
 
