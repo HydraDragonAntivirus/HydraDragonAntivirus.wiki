@@ -53,8 +53,8 @@ HydraDragon components communicate via Windows Named Pipes using a message-based
 | **Path** | `\\.\pipe\HydraDragonAV` |
 | **Direction** | Bidirectional |
 | **Server** | `antivirus.py` |
-| **Client** | `HydraDragonLauncher` |
-| **Purpose** | Receives launcher commands (scan requests, shutdown). |
+| **Client** | `HydraDragonController` |
+| **Purpose** | Receives controller commands (scan requests, shutdown). |
 
 ### 2. `PIPE_AV_TO_EDR`
 

@@ -40,7 +40,7 @@ Complete reference for all configuration files and parameters in HydraDragonAnti
 
 The Inno Setup script `installer.iss` exposes a default-off **Verbose logging mode** installer option. When selected, it changes `save_all_logs` to `true` for firewall diagnostics and enables Owlyshield verbose logging through the registry. Normal installations should keep this disabled.
 
-The HydraDragonLauncher controller also exposes this Owlyshield toggle after installation. Changing it writes `HKLM\Software\Owlyshield\VERBOSE_LOGGING` and restarts Owlyshield if it is running so the new logging mode is applied.
+The HydraDragonController also exposes this Owlyshield toggle after installation. Changing it writes `HKLM\Software\Owlyshield\VERBOSE_LOGGING` and restarts Owlyshield if it is running so the new logging mode is applied.
 
 ### TLS Proxy
 

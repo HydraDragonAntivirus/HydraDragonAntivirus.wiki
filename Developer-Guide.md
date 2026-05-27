@@ -167,7 +167,7 @@ C:\Program Files\HydraDragonAntivirus\
 │   └── HydraDragonFirewall\
 │       ├── json\                   # settings.json, rules
 │       └── hydradragonfirewall.exe
-├── hydradragonlauncher.exe         # Unified Launcher Orchestrator
+├── hydradragoncontroller.exe       # Unified Controller Orchestrator
 └── drivers\                        # .sys + .inf files
 ```
 

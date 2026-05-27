@@ -92,7 +92,7 @@ The launcher can later toggle Owlyshield verbose logging from the controller UI 
 
 5. **Run the Antivirus**: 
 
-    - Start the **HydraDragonLauncher** (`hydradragonlauncher`). This launcher will automatically orchestrate the sequential launch of the ELAM installer, PPL Runner, UM Engine, and the GUI.
+    - Start the **HydraDragonController** (`hydradragoncontroller`). This controller will automatically orchestrate the sequential launch of the ELAM installer, PPL Runner, UM Engine, and the GUI.
 
     - Wait for the interface to load fully (this may take several minutes as signature databases initialize).
 

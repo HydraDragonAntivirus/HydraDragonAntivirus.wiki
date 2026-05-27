@@ -69,7 +69,7 @@ Edit `HydraDragonFirewall/json/settings.json` and set:
 
 Start the **HydraDragon Unified Service** via the Services manager or Command Prompt:
 ```powershell
-sc start HydraDragonLauncher
+sc start HydraDragonController
 ```
 
 > **Note:** The service will automatically launch all core components (AV Engine, EDR Core, PPL Runner, and GUI) in the correct sequence.

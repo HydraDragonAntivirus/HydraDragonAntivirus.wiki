@@ -87,7 +87,7 @@ This prevents malware from impersonating HydraDragon components by connecting to
 | Firewall | Administrator | WFP/WinDivert packet filtering |
 | AV Engine | Standard User (via Launcher) | File scanning and analysis |
 
-> **Critical:** Always start the stack through `HydraDragonLauncher` to ensure correct user-context resolution of `%APPDATA%`, `%LOCALAPPDATA%`, `%USERPROFILE%`, and `%TEMP%`. Running Owlyshield as a Windows Service will cause path resolution failures.
+> **Critical:** Always start the stack through `HydraDragonController` to ensure correct user-context resolution of `%APPDATA%`, `%LOCALAPPDATA%`, `%USERPROFILE%`, and `%TEMP%`. Running Owlyshield as a Windows Service will cause path resolution failures.
 
 ## Self-Protection Mechanisms
 
