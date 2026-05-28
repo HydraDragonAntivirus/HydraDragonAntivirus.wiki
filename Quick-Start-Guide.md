@@ -30,6 +30,14 @@ reg add "HKLM\SYSTEM\CurrentControlSet\Control\FileSystem" /v LongPathsEnabled /
 git config --system core.longpaths true
 ```
 
+**Option D: Git global (required for OpenEDR — long path issue)**
+
+> OpenEDR contains deeply nested paths that exceed Windows' 260-character limit and will cause clone/build failures without this setting:
+
+```bash
+git config --global core.longpaths true
+```
+
 > **⚠️ Without long paths enabled, cloning, building, and running the antivirus will fail with path-related errors.**
 
 ### Source Code Archive (v0.1+)
