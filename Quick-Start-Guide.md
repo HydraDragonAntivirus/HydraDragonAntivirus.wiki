@@ -7,7 +7,7 @@ Get HydraDragonAntivirus running in under 10 minutes.
 | Requirement | Value |
 |---|---|
 | **OS** | Windows 11 (25H2+) x86-64 |
-| **RAM** | 4 GB minimum (8 GB recommended but generally uses less than 3 GB) |
+| **RAM** | 4 GB minimum (8 GB recommended but generally uses less than 1 GB) |
 | **Disk** | 10 GB free space |
 | **Privileges** | Administrator |
 | **Long Paths** | Must be enabled (see below) |
