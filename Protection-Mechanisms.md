@@ -31,7 +31,7 @@ The antivirus integrates **HyperDbg** for hypervisor-based protection and debugg
 ## 6. Ransomware Recovery Limitation
 Current ransomware protection focuses on detection, blocking, process termination, quarantine, registry rollback, and telemetry. It does not currently provide an automatic file restore fallback after ransomware modifies or encrypts files.
 
-Shadow Copy based file rollback is planned, but it should not be treated as available protection today. Registry rollback already exists for supported ransomware-related persistence or configuration changes; this is separate from file content restoration. Users should keep independent backups and restore points.
+Shadow Copy based file rollback exists, but it should not be treated as perfect solution. Registry rollback already exists for supported ransomware-related persistence or configuration changes; this is separate from file content restoration. Users should keep independent backups and restore points.
 
 ## 7. Process Protection
 The antivirus framework is designed to be resilient against process-level attacks.
