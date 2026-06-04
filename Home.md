@@ -69,8 +69,6 @@ The entire suite is managed by a **Unified Controller Orchestrator** (`HydraDrag
 
 - [[Sanctum-Driver]]: Kernel-level syscall monitoring (Win 11).
 
-- [[Owlyshield-Minifilter]]: File I/O activity tracking.
-
 - [[MBRFilter]]: Protecting the boot sector.
 
 - [[Protection-Mechanisms]]: Self-defense and kernel-level safety.

@@ -286,4 +286,4 @@ When reporting Owlyshield crashes, include:
 - List of other security software installed
 - Recent file operations before crash
 
-See also: [`Owlyshield-Minifilter.md`](Owlyshield-Minifilter.md) for architecture details.
+See also: [`Architecture.md`](Architecture.md) for kernel telemetry architecture details.

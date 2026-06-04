@@ -34,6 +34,8 @@ A flexible EDR framework designed for novelty detection and behavioral learning.
 
 - **Cross-Platform**: Designed for both Windows and Linux/IoT servers.
 
+- **Kernel Telemetry Source**: File I/O, process, registry, and kernel API hook events are received from **`edrdrv`** via the **OpenEDR LBVS** binary stream (`FltSendMessage`/`FilterGetMessage`). The standalone Owlyshield minifilter driver has been removed — `edrdrv`'s `filemon` module is the sole file system monitoring source.
+
 
 
 ## 3. OpenEDR

@@ -42,13 +42,13 @@ HydraDragonAntivirus is designed as a multi-layered security antivirus, integrat
 ├─────────────────────────────────────────────────────────────────────────────┤
 │                            KERNEL SPACE                                     │
 │                                                                             │
-│  ┌─────────────────┐   ┌──────────────────┐   ┌──────────────────────────┐  │
-│  │  Sanctum Driver │   │  Owlyshield      │   │  MBRFilter               │  │
-│  │  (.sys)         │   │  Minifilter(.sys)│   │  (.sys)                  │  │
-│  │                 │   │                  │   │                          │  │
-│  │  Alt Syscalls   │   │  File I/O Track  │   │  Sector 0 Protection     │  │
-│  │  (Win 11 based) │   │  IRP Monitoring  │   │  Bootkit Prevention      │  │
-│  └─────────────────┘   └──────────────────┘   └──────────────────────────┘  │
+│  ┌─────────────────┐   ┌──────────────────────────────────────────────────┐ │
+│  │  Sanctum Driver │   │  MBRFilter (.sys)                                │ │
+│  │  (.sys)         │   │                                                  │ │
+│  │                 │   │  Sector 0 Protection / Bootkit Prevention        │ │
+│  │  Alt Syscalls   │   │                                                  │ │
+│  │  (Win 11 based) │   └──────────────────────────────────────────────────┘ │
+│  └─────────────────┘                                                        │
 │                                                                             │
 │  ┌─────────────────┐   ┌──────────────────┐   ┌──────────────────────────┐  │
 │  │  edrdrv         │   │  WinDivert       │   │  HyperDbg (Optional)     │  │
@@ -84,8 +84,7 @@ The `hydradragon/antivirus_scripts/antivirus.py` script acts as the central anal
 ### 2. Kernel-Mode Layer (Drivers)
 - **Sanctum Driver**: Implements "Alt Syscalls" for Windows 11 to intercept and monitor system calls from the kernel.
 - **MBRFilter**: A disk filter driver protecting Sector 0 (MBR) from unauthorized writes.
-- **edrdrv**: Driver for OpenEDR kernel telemetry.
-- **Owlyshield Minifilter**: File system minifilter for tracking file activity (IRP operations).
+- **edrdrv**: OpenEDR kernel telemetry driver. All kernel→usermode events are delivered exclusively via the **OpenEDR LBVS (Log Binary Variant Stream)** `FltSendMessage` path — the old Owlyshield IRP queue (`AddIrpMessage`) has been fully removed. Event producers: `procmon`, `regmon`, `filemon`, `ProcessProtection`, `AmsiProtection`, `RootkitDetector`. The Owlyshield minifilter (`.sys`) has been removed — `edrdrv`'s `filemon` already covers file I/O tracking, making a second minifilter redundant.
 - **WinDivert**: Used by the Firewall for low-level packet filtering.
 
 ## Data Flow: Threat Detection
@@ -115,7 +114,7 @@ The `hydradragon/antivirus_scripts/antivirus.py` script acts as the central anal
 
 ### Detailed Flow
 
-1. **File/Process Event**: Captured by a kernel driver (Sanctum/Owlyshield minifilter) or the Python RTP.
+1. **File/Process Event**: Captured by a kernel driver (Sanctum/OpenEDR).
 2. **Notification**: Sent via Named Pipe to the main AV engine (`antivirus.py`).
 3. **Analysis**:
     - **Static**: ClamAV signatures, YARA rules, PE feature extraction, ML prediction.
@@ -167,7 +166,7 @@ The Firewall operates independently but can be configured to block malicious bea
 - **Thread Pooling**: Uses a bounded thread pool to manage concurrent scan tasks and periodic updates.
 - **Caching**: Implements various caches (MD5, PE features, DIE results) to minimize redundant analysis.
 - **Async Orchestration**: Uses an event-driven model for I/O-bound tasks like IPC and database updates.
-- **Minifilter Efficiency**: Owlyshield minifilter uses IRP completion callbacks to minimize kernel-mode overhead.
+- **edrdrv Efficiency**: `edrdrv` uses IRP completion callbacks and the OpenEDR LBVS binary stream to minimize kernel-mode serialization overhead.
 
 ## Error Handling & Recovery
 
@@ -272,6 +271,36 @@ The combination of multiple engines provides:
 3. **Confidence Aggregation**: Multiple detections increase verdict confidence
 4. **Zero-Day Coverage**: AI engines (XGBoost) detect unknown threats
 5. **Behavioral Context**: Owlyshield adds runtime behavior analysis
+
+## Kernel Telemetry Architecture (LBVS)
+
+All kernel-mode events from `edrdrv` are delivered to the Rust usermode (`owlyshield_predict`) via the **OpenEDR LBVS** binary stream over `FltSendMessage`/`FilterGetMessage`. There is no longer a separate Owlyshield IRP queue.
+
+### Event Carriers
+
+| SysmonEvent | Hex | Produced By | Description |
+|---|---|---|---|
+| `ProcessCreate` | `0x0001` | `procmon.cpp` | Process creation |
+| `ProcessTerminate` | `0x0005` | `procmon.cpp` | Process exit |
+| `FileCreate` / file events | `0x000B`+ | `filemon.cpp` | File I/O IRP events |
+| `ProcessOpen` | `0x000D` | `ProcessProtection.cpp` | Handle open + termination attempts |
+| `DeviceIoControl` | `0x000E` | `ProcessProtection.cpp`, `AmsiProtection.cpp`, `RootkitDetector.cpp` | Kernel API hooks, AMSI events, rootkit findings |
+| Registry events | `0x000C`+ | `regmon.cpp` | Registry read/write/delete |
+
+### OwlyHook LBVS Fields (kernel API hooks, AMSI, rootkit)
+
+When `irp_op == 0x000E` (DeviceIoControl carrier), [`openedr_lbvs.rs`](Owlyshield/owlyshield_predict/src/windows/openedr_lbvs.rs) reads:
+
+| Field | ID | Type | Meaning |
+|---|---|---|---|
+| `OwlyHookEventType` | 102 | `uint32` | IRP opcode (`IRP_USERMODE_HOOK_EVENT`, `IRP_ROOTKIT_*`, etc.) |
+| `OwlyHookFunctionName` | 103 | `wstr` | API function name or label |
+| `OwlyHookArg1`–`Arg4` | 104–107 | `uint64` | Raw API arguments |
+| `OwlyHookSourcePid` | 108 | `uint32` | Source/attacker PID |
+
+### Self-Protection Registry Rules
+
+Registry protection paths are configured in [`edrsvc.cfg`](OpenEDR/edrav2/iprj/edrsvc/data/edrsvc.cfg) under `selfprotect.regRules`. The service reads this at startup via `SystemMonitorController::updateRegRules()` which issues `CMD_ERDDRV_IOCTL_UPDATE_REG_RULES` to the kernel driver. All protected keys use `AccessType::NoAccess` with `recursive:true`.
 
 ## Hardened Rule Delivery Model
 

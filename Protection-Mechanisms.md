@@ -24,9 +24,10 @@ The antivirus integrates **HyperDbg** for hypervisor-based protection and debugg
 - **Status**: An experimental and advanced feature for kernel-level protection.
 - **Clarification**: This page describes a separate HyperDbg-based feature set, not the installer step that may disable Windows Hyper-V, VBS, or HVCI for compatibility.
 
-## 5. File System Minifilter
-**Owlyshield** uses a file system minifilter driver to track all file-related activities in real-time.
+## 5. File System Monitoring (via edrdrv)
+The standalone Owlyshield minifilter driver has been removed. File I/O telemetry is now provided exclusively by **OpenEDR `edrdrv`**'s `filemon` module via the LBVS (Log Binary Variant Stream) path.
 - **Activity Monitoring**: Provides the telemetry data needed for the behavioral analysis and novelty detection engines.
+- **Single Filter**: Consolidating onto one minifilter eliminates duplicate kernel-mode overhead and event ordering issues.
 
 ## 6. Ransomware Recovery Limitation
 Current ransomware protection focuses on detection, blocking, process termination, quarantine, registry rollback, and telemetry. It does not currently provide an automatic file restore fallback after ransomware modifies or encrypts files.
