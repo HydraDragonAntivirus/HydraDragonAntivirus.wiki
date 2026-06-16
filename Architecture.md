@@ -64,7 +64,7 @@ HydraDragonAntivirus is designed as a multi-layered security antivirus, integrat
 
 The `HydraDragonController` is the primary orchestrator for the entire usermode security stack. It provides:
 - **Sequential Initialization**: Executes the ELAM installer, starts the PPL Runner service, and launches all engines in the correct order.
-- **Active Supervision**: Monitors the **C++ AV Engine** (`HydraDragonAV.exe`) and the **Python Core** (`antivirus.py`), automatically restarting them if they fail.
+- **Active Supervision**: Monitors the **Rust AV Engine** (`HydraDragonAV.exe`) and the **Python Core** (`antivirus.py`), automatically restarting them if they fail.
 - **Environment Management**: Configures critical system paths (`SANCTUM_HOME`) for all child processes.
 
 ### Central Integration: `antivirus.py`
