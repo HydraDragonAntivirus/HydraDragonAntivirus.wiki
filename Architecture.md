@@ -200,7 +200,7 @@ Phase 1: Foundation (Early Development)
 
 Phase 2: Machine Learning (Mid Development)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-├─ XGBoost Models
+├─ Burn Models
 │  ├─ PE file classification
 │  └─ JavaScript malware detection
 │
@@ -254,7 +254,6 @@ Phase 5: Future Roadmap
 |-------|--------|------------|--------|
 | **Signature** | ClamAV | Pattern matching | ✅ Active |
 | **Pattern** | YARA-X | Rule-based detection | ✅ Active |
-| **AI/ML** | XGBoost | Gradient boosting | ✅ Active |
 | **Behavioral** | Owlyshield | Novelty detection + rules | ✅ Active |
 | **EDR** | Sanctum | Syscall monitoring | ✅ Active |
 | **EDR** | OpenEDR | Cloud telemetry | ✅ Active |
@@ -269,7 +268,6 @@ The combination of multiple engines provides:
 1. **Redundancy**: If one engine fails or is bypassed, others continue protection
 2. **Complementary Detection**: Each engine excels at different threat types
 3. **Confidence Aggregation**: Multiple detections increase verdict confidence
-4. **Zero-Day Coverage**: AI engines (XGBoost) detect unknown threats
 5. **Behavioral Context**: Owlyshield adds runtime behavior analysis
 
 ## Kernel Telemetry Architecture (LBVS)

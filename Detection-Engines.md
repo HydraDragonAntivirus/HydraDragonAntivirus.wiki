@@ -61,7 +61,7 @@ HydraDragonAntivirus combines multiple scanning technologies to achieve a balanc
          ┌───────────────┼───────────────┐
          │               │               │
     ┌────▼────┐    ┌────▼────┐    ┌────▼────┐
-    │ ClamAV  │    │ YARA-X  │    │XGBoost  │
+    │ ClamAV  │    │ YARA-X  │    │ Burn    │  
     │ Scan    │    │ Scan    │    │ Scan    │
     └────┬────┘    └────┬────┘    └────┬────┘
          │               │               │
@@ -86,7 +86,6 @@ HydraDragonAntivirus combines multiple scanning technologies to achieve a balanc
 2. **Reduced False Negatives**: If one engine misses a threat, others may catch it.
 3. **Confidence Scoring**: Multiple detections increase confidence in the verdict.
 4. **Specialized Detection**: Each engine excels at different threat categories.
-5. **Zero-Day Protection**: AI/ML engines (XGBoost) can detect unknown threats.
 
 ## Engine Timeline
 

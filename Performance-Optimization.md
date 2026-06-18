@@ -6,7 +6,7 @@ Because HydraDragon runs many intensive engines simultaneously, optimization is 
 
 | Component | Typical RAM | Typical CPU | Notes |
 |---|---|---|---|
-| ClamAV DB | ~3 GB | Low | Signature database loaded to memory |
+| ClamAV DB | ~1 GB | Low | Signature database loaded to memory |
 | Ghidra (Headless) | 1–4 GB | Very High | Scales with parallelism; each concurrent analysis instance uses ~1 GB |
 | Owlyshield Engine | ~200 MB | Medium | Grows with monitored processes |
 | Sanctum um_engine | ~50 MB | Low-Medium | Syscall monitoring overhead |
