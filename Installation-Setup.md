@@ -19,7 +19,7 @@ HydraDragonAntivirus is a complex, multi-component security framework intended s
 
 - **Operating System**: Windows 11 (25H2 and later recommended). Windows 10 is no longer officially supported.
 
-- **RAM**: 4 GB minimum (8 GB recommended but generally uses less than 1 GB)
+- **RAM**: 4 GB minimum (8 GB recommended but generally uses less than 2 GB)
 
 - **Storage**: Sufficient disk space is needed as the antivirus logs extensive data and handles large signature databases.
 

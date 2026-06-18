@@ -15,7 +15,6 @@ HydraDragonAntivirus combines multiple scanning technologies to achieve a balanc
 - **Performance**: Highly optimized for speed with minimal false positives.
 
 ## 3. Machine Learning (AI)
-- **Model**: Uses XGBoost for ransomware protection and PE file analysis.
 - **Training**: Trained on a large database of PE and JavaScript malware/benign samples.
 - **Novelty Detection**: Owlyshield's novelty detection engine identifies unusual application behavior through machine learning (Autoencoders).
 
@@ -46,7 +45,6 @@ HydraDragonAntivirus combines multiple scanning technologies to achieve a balanc
 |--------|------|-------|-----------------|---------|---------|
 | **ClamAV** | Signatures | Fast | Very Low | Yes | No |
 | **YARA-X** | Pattern Rules | Very Fast | Low-Medium | Yes | No |
-| **XGBoost** | Machine Learning | Medium | Medium | Yes | Yes (probability) |
 | **Behavioral** | Heuristics | Real-time | Low | Yes | Yes (severity) |
 | **DIE** | Static Analysis | Very Fast | N/A | Yes | No |
 | **Hayabusa** | Log Analysis | Medium | Low | Yes | Yes (level) |
