@@ -156,7 +156,6 @@ Technical terms, abbreviations, and concepts used throughout HydraDragonAntiviru
 | Term | Definition |
 |---|---|
 | **XDR** | Extended Detection and Response — security approach that unifies EDR, network, and cloud telemetry. HydraDragon achieves this through its multi-component integration. |
-| **XGBoost** | Gradient boosting ML algorithm used by Owlyshield for classification alongside autoencoders. |
 
 ## Y
 
