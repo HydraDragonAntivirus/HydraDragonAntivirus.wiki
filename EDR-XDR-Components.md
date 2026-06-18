@@ -28,8 +28,6 @@ A flexible EDR framework designed for novelty detection and behavioral learning.
 
 - **Process Activity Tracking**: Learns the "normal" behavior of application process trees.
 
-- **Novelty Detection**: Uses machine learning (Autoencoders/XGBoost) to detect intrusions based on deviations from learned behavior.
-
 - **Ransomware Protection**: Real-time detection and response to ransomware activities.
 
 - **Cross-Platform**: Designed for both Windows and Linux/IoT servers.
